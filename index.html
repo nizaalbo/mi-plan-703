@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi plan 70.3</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi plan 70.3"><meta name="theme-color" content="#fbe9ef">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: entrenadora cercana y clara, app diaria de bolsillo
+   IDEA: un cuaderno de entreno con pegatinas de color por deporte
+   PICTURE: tira de semana con píldoras pastel + plato del día
+   COLOUR and TYPE: crema, rosa, lavanda, menta, melocotón y azul cielo pastel; Nunito redondeada
+   LAYOUT: app móvil con barra de pestañas abajo; en escritorio, dos columnas */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f4,#1b1820);--card:light-dark(#ffffff,#25212c);--soft:light-dark(#f6eef0,#2e2935);--line:light-dark(#f0e2e6,#3a3442);
+--ink:light-dark(#3a2f3d,#f3ecf4);--mute:light-dark(#8a7b8c,#b6a9b8);
+--swim:light-dark(#2f7db8,#8cc6f2);--swimbg:light-dark(#e3f1fc,#1f3243);
+--bike:light-dark(#c25a1f,#ffb98f);--bikebg:light-dark(#ffeadc,#3f2a20);
+--run:light-dark(#c23a64,#f7a7bf);--runbg:light-dark(#fde4ec,#40232f);
+--str:light-dark(#6c55c9,#c4b6f7);--strbg:light-dark(#eee9fd,#2c2745);
+--food:light-dark(#a16f00,#ffd982);--foodbg:light-dark(#fff3d6,#3b321c);
+--mint:light-dark(#2f8a63,#9fe0c2);--mintbg:light-dark(#dff5ea,#1e3a2e);
+--acc:light-dark(#d9487a,#f7a7bf);--accbg:light-dark(#fbe1ea,#40232f);--hero:light-dark(#fbe3ec,#2c2133)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.big{font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:28px;margin-bottom:12px}h3{font-size:19px;font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--hero);padding:calc(18px + env(safe-area-inset-top)) 0 18px;border-radius:0 0 28px 28px}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.hi{font-weight:700;color:var(--acc);margin:0 0 2px}
+.count{display:flex;gap:10px;flex-wrap:wrap}.count div{font-size:12px;font-weight:700;color:var(--mute);background:var(--card);border-radius:18px;padding:10px 14px;min-width:96px}.count b{display:block;font:900 26px/1 Nunito;color:var(--ink)}
+.count b{white-space:nowrap}@media(max-width:600px){.count b{font-size:21px}}.count div:nth-child(1) b{color:var(--run)}.count div:nth-child(2) b{color:var(--swim)}.count div:nth-child(3) b{color:var(--str)}
+.phase{margin:6px 0 0;color:var(--mute);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px light-dark(#e9d3db66,#0006)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:16px;color:var(--mute);text-decoration:none;font-weight:800;font-size:12px;min-height:52px;justify-content:center}
+nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--acc);background:var(--accbg)}
+@media(min-width:900px){body{padding-bottom:0}nav{position:static;display:flex;gap:6px;background:none;border:0;box-shadow:none;padding:0;margin-top:16px}nav a{flex-direction:row;gap:8px;font-size:15px;padding:10px 18px;background:var(--card)}nav a svg{width:20px;height:20px}}
+section{display:none;padding:22px 0 40px}section.on{display:block}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 4px 18px light-dark(#ecd9df55,#0003)}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:20px}
+.dbtn{border:0;background:var(--card);color:var(--ink);border-radius:18px;padding:8px 6px 10px;cursor:pointer;text-align:center;font:inherit;min-height:44px;box-shadow:0 2px 10px light-dark(#ecd9df55,#0003)}
+.dbtn.on{background:var(--ink);color:var(--bg)}.dbtn.on .dn{color:var(--bg)}
+.dbtn.today .dn{color:var(--acc)}.dbtn.on.today .dn{color:var(--bg)}
+.dn{font-size:12px;font-weight:800;color:var(--mute)}.dd{font:900 22px/1.1 Nunito}
+.dots{display:flex;gap:3px;justify-content:center;margin-top:6px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;display:block}
+.ld{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--mintbg);color:var(--mint)}
+.ld.Duro,.ld.Largo{background:var(--runbg);color:var(--run)}.ld.Moderado{background:var(--foodbg);color:var(--food)}.ld.Descanso{background:var(--swimbg);color:var(--swim)}
+.weeknav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.weeknav button,.btn{border:0;background:var(--card);color:var(--ink);border-radius:14px;min-height:44px;min-width:44px;padding:0 14px;font:800 16px Nunito;cursor:pointer;box-shadow:0 2px 10px light-dark(#ecd9df55,#0003)}
+.btn.pri{background:var(--acc);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--str);outline-offset:2px}
+.day{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.day{grid-template-columns:minmax(0,1fr)}}
+.dayhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.keys div{border-radius:20px;padding:12px;font-size:12px;font-weight:700;color:var(--mute)}.keys b{display:block;font:900 22px/1.1 Nunito;color:var(--ink)}
+@media(max-width:600px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.sess{background:var(--bgc);border-radius:24px;padding:16px;margin-bottom:12px}
+.sess .row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:start}
+.time{font:900 22px/1.1 Nunito;white-space:nowrap;color:var(--c)}
+.sp{display:inline-block;font-size:12px;font-weight:800;color:var(--c);background:var(--card);padding:2px 10px;border-radius:999px}
+.sess h3{margin:6px 0 2px;font-size:20px}.int{font-size:15px;font-weight:700;color:var(--c)}
+.why{background:var(--card);border-radius:16px;padding:10px 12px;margin:12px 0 0;font-size:15px}.why b{color:var(--c)}
+.sess ol{margin:12px 0 0;padding-left:22px}.sess li{margin:6px 0}.sess li::marker{color:var(--c);font-weight:900}
+.done{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;background:var(--card);padding:6px 10px;border-radius:999px}.done input{width:20px;height:20px;accent-color:var(--mint)}
+.sess.isdone{opacity:.55}
+.plate{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.plate svg{width:96px;height:96px;flex:none}
+.kv b{font:900 22px/1.1 Nunito;display:block}.kv span{font-size:12px;font-weight:700;color:var(--mute)}.kvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1}
+.meal{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}.meal:last-child{border:0}
+.meal .time{font-size:19px;color:var(--food)}.mk{font-weight:900}.sweet{display:inline-block;font-size:14px;font-weight:700;color:var(--run);background:var(--runbg);border-radius:12px;padding:4px 10px;margin-top:6px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.focus{background:var(--strbg);border-radius:24px;padding:16px 18px;margin-top:16px}.focus h3{color:var(--str)}.focus li{margin:8px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.vol .r{display:grid;grid-template-columns:84px minmax(0,1fr) 66px;gap:10px;align-items:center;margin:10px 0;font-weight:700}.vol .tr{height:16px;background:var(--soft);border-radius:8px;overflow:hidden}.vol .tr i{display:block;height:100%;border-radius:8px}
+.vol .r span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ring{display:flex;gap:14px;align-items:center}.ring svg{width:84px;height:84px;flex:none}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px dashed var(--line);vertical-align:top}th{font-size:12px;color:var(--mute);font-weight:800}
+.shop h4{font-size:15px;margin:14px 0 4px;color:var(--acc)}.shop label{display:flex;gap:10px;align-items:center;min-height:38px;cursor:pointer;font-weight:600}.shop input{width:20px;height:20px;accent-color:var(--mint)}.shop .got{text-decoration:line-through;color:var(--mute)}
+.tl .lane{position:relative;height:52px;background:var(--soft);border-radius:16px;margin:8px 0}
+.tl .blk{position:absolute;top:6px;bottom:6px;border-radius:12px;font-size:11px;font-weight:800;padding:6px;overflow:hidden;white-space:nowrap}
+.races{display:grid;gap:10px;margin-top:18px}.race{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;padding:14px 16px;border-radius:22px;background:var(--card);align-items:center;box-shadow:0 2px 10px light-dark(#ecd9df55,#0003)}
+.race.A{background:var(--accbg)}.race b{font:900 18px/1.2 Nunito}
+.chat{display:grid;grid-template-rows:minmax(0,1fr) auto;height:min(64vh,680px);background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 4px 18px light-dark(#ecd9df55,#0003)}
+.msgs{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:min(85%,640px);padding:10px 14px;border-radius:20px}.m.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}.m.a{align-self:flex-start;background:var(--soft);border-bottom-left-radius:6px}
+.m.sys{align-self:center;font-size:13px;color:var(--mute);background:none;padding:2px}
+.m p{margin:0 0 6px}.m p:last-child{margin:0}.m ul{margin:4px 0;padding-left:18px}
+.compose{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.compose textarea{flex:1;font:16px Nunito;padding:12px 14px;border-radius:18px;border:0;background:var(--soft);color:var(--ink);resize:none;min-height:48px;max-height:140px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}.chips button{flex:none;border:0;background:var(--strbg);color:var(--str);border-radius:999px;padding:8px 14px;font:800 14px Nunito;cursor:pointer;min-height:40px}
+.note{font-size:13px;color:var(--mute);font-weight:600}
+.empty{padding:26px;border-radius:24px;background:var(--soft);color:var(--mute);font-weight:700}
+@media(max-width:600px){.strip{gap:4px}.dbtn{padding:6px 2px 8px;border-radius:14px}.dd{font-size:19px}.sess .row{grid-template-columns:minmax(0,1fr) auto}.sess .time{grid-column:1/-1;font-size:20px}.meal{grid-template-columns:54px minmax(0,1fr)}.race{grid-template-columns:minmax(0,1fr)}.kvs{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px dashed var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px;font-weight:800}.count div{min-width:0;flex:1}}
+
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.btn.ghost{background:var(--soft);box-shadow:none}.btn.sm{min-height:38px;font-size:14px;padding:0 12px;border-radius:12px}
+.sess .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--card);white-space:nowrap}
+.badge.ok{color:var(--mint)}.badge.mod{color:var(--food)}.badge.no{color:var(--mute)}.badge.club{color:var(--str)}
+.logline{font-size:14px;margin-top:8px;background:var(--card);border-radius:14px;padding:8px 12px}
+.sheetbg{position:fixed;inset:0;z-index:20;background:light-dark(#3a2f3d66,#000a);display:flex;align-items:flex-end;justify-content:center}
+.sheetbg[hidden]{display:none}
+.sheet{background:var(--bg);width:min(100%,560px);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheetbg{align-items:center}.sheet{border-radius:28px}}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 14px}
+.f{display:block;margin:0 0 14px}.f>span{display:block;font-size:13px;font-weight:800;color:var(--mute);margin-bottom:6px}
+.f input,.f textarea,.f select{width:100%;font:16px Nunito;padding:12px 14px;border-radius:14px;border:0;background:var(--soft);color:var(--ink);min-height:48px}
+.f textarea{min-height:90px;resize:vertical}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 auto;border:0;background:var(--soft);color:var(--ink);border-radius:14px;min-height:44px;padding:0 12px;font:800 14px Nunito;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+.rpe button{flex:1 0 34px;min-width:34px;padding:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:block;width:100%;text-align:left;border:0;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;margin:0 0 8px;font:600 15px Nunito;cursor:pointer;box-shadow:0 2px 8px light-dark(#ecd9df55,#0003)}
+.opt.on{outline:3px solid var(--acc)}
+.meal .mrow{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.swap{flex:none;border:0;background:var(--foodbg);color:var(--food);border-radius:999px;padding:6px 12px;font:800 13px Nunito;cursor:pointer;min-height:34px}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;margin:4px 4px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.daytypes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.dt{border-radius:22px;padding:14px;text-align:center}.dt svg{width:86px;height:86px}.dt b{display:block;font-weight:900;font-size:18px}.dt p{margin:6px 0 0;font-size:14px;text-align:left}
+.fuel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}.fuel div{background:var(--soft);border-radius:18px;padding:12px}.fuel b{display:block;font:900 22px Nunito;color:var(--food)}
+.recipes .chips{margin-top:8px}.recipes .chips button.on{background:var(--acc);color:#fff}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin-top:10px}.rec div{background:var(--card);border-radius:16px;padding:12px 14px;font-weight:600;box-shadow:0 2px 8px light-dark(#ecd9df55,#0003)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:18px}.stat div{border-radius:20px;padding:14px;font-size:12px;font-weight:800;color:var(--mute)}.stat b{display:block;font:900 26px/1.1 Nunito;color:var(--ink)}
+.cmp .r{display:grid;grid-template-columns:44px minmax(0,1fr) 70px;gap:8px;align-items:center;margin:8px 0;font-weight:700;font-size:14px}.cmp .tr{position:relative;height:18px;background:var(--soft);border-radius:9px;overflow:hidden}.cmp .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:9px}.cmp .tr i.p{background:var(--line)}.cmp .tr i.d{background:var(--mint)}
+.cmp .r span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:14px}
+.month{display:flex;flex-direction:column;gap:12px}.month.now{outline:3px solid var(--acc)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.mh h3{font-size:22px}.mh .tag{margin:0}
+.mrace{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--accbg);border-radius:16px;padding:10px 12px}.mrace.B{background:var(--foodbg)}.mrace>span:first-child{font-weight:900;white-space:nowrap}
+.phs{list-style:none;margin:0;padding:0;display:grid;gap:6px}.phs li{background:var(--b);color:var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;border-left:6px solid var(--c)}.phs li span{display:block;font-size:12px;color:var(--c);font-weight:900}
+.mf b{font-size:14px}.mf ul{margin:6px 0 0;padding-left:20px}.mf li{margin:4px 0}
+@media(prefers-reduced-motion:no-preference){.sess,.meal{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+/* ---- modo app ---- */
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.wrap{max-width:680px}
+header.appbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-radius:0 0 22px 22px}
+.ab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.abl{display:flex;flex-direction:column;line-height:1.15}.abl .hi{font-size:13px;margin:0}.abl strong{font:900 26px/1.1 Nunito}
+header .count{gap:6px;flex-wrap:nowrap}header .count div{min-width:0;padding:6px 10px;border-radius:14px;font-size:11px;text-align:center;flex:none}header .count b{font-size:18px}
+nav{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:min(100%,680px);bottom:0;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card)!important;border-top:1px solid var(--line)!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;margin:0!important;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px light-dark(#e9d3db66,#0006)!important}
+nav a{flex-direction:column!important;gap:2px!important;font-size:11px!important;padding:6px 2px!important;background:none!important}nav a.on{background:var(--accbg)!important}nav a svg{width:24px!important;height:24px!important}
+nav a,button,.dbtn,.swap,.opt{user-select:none;-webkit-user-select:none;touch-action:manipulation}
+section{padding:14px 0 30px}
+.day{grid-template-columns:minmax(0,1fr)!important}
+.weekhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.pill{background:var(--strbg);color:var(--str);font-weight:900;border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.sheetbg{cursor:pointer}.sheet{cursor:auto;position:relative}
+.close{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font:900 22px/1 Nunito;cursor:pointer}
+.meal{grid-template-columns:30px 54px minmax(0,1fr)!important;align-items:start}
+.mchk{width:26px;height:26px;margin-top:2px;border-radius:50%;border:2px solid var(--food);background:var(--card);display:grid;place-items:center;cursor:pointer;padding:0}
+.mchk.on{background:var(--mint);border-color:var(--mint)}.mchk.on::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.meal.eaten .mk,.meal.eaten>div:last-child>div:nth-child(2){opacity:.55}
+.prog{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;background:var(--mint);border-radius:5px}
+.kmt td,.kmt th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.kmt td:first-child,.kmt th:first-child{text-align:left}
+.ex{background:var(--card);border-radius:18px;margin:10px 0;padding:0 14px}.ex summary{cursor:pointer;font-weight:900;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}.ex summary::-webkit-details-marker{display:none}.ex summary::after{content:"+";font-size:22px;color:var(--str)}.ex[open] summary::after{content:"–"}
+.ex .dose{display:inline-block;background:var(--strbg);color:var(--str);font-weight:900;font-size:13px;border-radius:999px;padding:2px 10px}.ex ol{padding-left:20px;margin:8px 0}.ex li{margin:5px 0}.ex .err{font-size:14px;background:var(--accbg);border-radius:12px;padding:8px 10px;margin:6px 0 12px}
+.ex svg{width:100%;max-width:300px;height:auto;display:block;margin:6px auto}
+.coachcard{background:var(--card);border-radius:24px;padding:18px;margin-bottom:14px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="appbar"><div class="wrap ab"><div class="abl"><span id="hi" class="hi"></span><strong id="ttl">Hoy</strong></div><div class="count"><div><b id="cA"></b>días a Alicante</div><div><b id="cM"></b>días al 70.3</div></div></div>
+</header>
+<nav id="nav"><a href="#hoy"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Hoy</span></a><a href="#semana"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Semana</span></a><a href="#comida"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg><span>Comida</span></a><a href="#coach"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Coach</span></a><a href="#mas"><svg viewBox="0 0 24 24"><path d="M5 21V4l14 5-14 5"/></svg><span>Temporada</span></a></nav>
+<main class="wrap">
+<section id="s-hoy"><div class="weekhead"><span id="cH" class="pill"></span><span id="phase" class="note"></span></div><div class="weeknav"><button id="pw" aria-label="Semana anterior">‹</button><strong id="wl"></strong><button id="nw" aria-label="Semana siguiente">›</button></div>
+<div class="strip" id="strip"></div><div id="dayv"></div></section>
+<section id="s-semana"><div id="weekv"></div></section>
+<section id="s-comida"><div id="foodv"></div></section>
+<section id="s-coach"><p class="note">Pregúntame dudas de entreno o comida, o pídeme un cambio. Lo aplico en tu plan y se guarda al momento.</p>
+<div class="chips" id="chips"></div>
+<div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div>
+<form class="compose" id="form"><textarea id="q" rows="1" placeholder="Escribe tu duda o el cambio que necesitas"></textarea><button class="btn pri" id="send">Enviar</button></form></div>
+<p class="note" id="chatst"></p></section>
+<section id="s-mas"><h2>Temporada 2026-2027</h2><div id="seasonv"></div><h2 style="margin-top:30px">Tus zonas</h2><div id="zonesv"></div></section>
+</main>
+<div class="sheetbg" id="sheetbg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab"></div><div id="sheet"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const PLAN = {"2026-11-30":{
+phase:"Bloque 1 · Base y construcción · semana 1 de 3",
+goal:"Volver a cargar tras la descarga: umbral en carrera (series largas), VO2máx corto en bici, tirada a ~16 km y bici larga a 2:30.",
+days:[
+{date:"2026-11-30",load:"Suave",plate:"1/3",ch:"155-210 g",prot:"85-100 g",
+ sessions:[
+ {t:"07:00",sport:"fuerza",title:"Fuerza · brazo",why:"Mantener fuerza de tren superior para la brazada y la postura en la bici.",dur:60,int:"Tu rutina",steps:["Tu sesión de brazo planificada.","Suma 8' de core al final: plancha frontal y lateral, dead bug."]},
+ {t:"12:30",sport:"natacion",title:"Natación técnica",km:1.9,why:"Recuperación activa tras el fin de semana y eficiencia: menos brazadas por largo es nadar más rápido gastando lo mismo.",dur:45,int:"Aeróbico 2:08-2:12/100 m · 1.900 m",steps:["Calentamiento: 300 libre suave + 4×50 espalda o estilos, 15\" desc.","Técnica: 8×50 (25 ejercicio + 25 nado), 15\" desc. Alterna punto muerto, 6-1-6 de costado, puño cerrado y brazada larga contando.","Principal: 6×100 a 2:08-2:12 con 20\" desc. Cuenta brazadas y quita una en los tres últimos.","Vuelta a la calma: 200 pull suave + 200 libre muy suave."]}],
+ meals:[
+ {t:"06:30",k:"Preentreno",txt:"Café y tortita de maíz con mermelada."},
+ {t:"09:00",k:"Desayuno",txt:"Tostada con aguacate, huevo poché y semillas, y una fruta."},
+ {t:"11:00",k:"Media mañana",txt:"Yogur sin lactosa con fruta (antes de nadar)."},
+ {t:"13:45",k:"Comida",txt:"Risotto de calabaza con gambas y un poco de parmesano."},
+ {t:"17:30",k:"Merienda",txt:"Tortita de arroz con crema de cacahuete y fresas."},
+ {t:"21:00",k:"Cena",txt:"Merluza en papillote con limón, verduras y una patata pequeña. Algo más ligera.",sweet:"Manzana asada con canela."}]},
+{date:"2026-12-01",load:"Duro",plate:"1/2",ch:"310-365 g",prot:"90-100 g",
+ sessions:[
+ {t:"19:00",sport:"carrera",title:"Series largas 3×2 km",km:11,why:"Subir tu umbral: es el ritmo que más pesa en una media. Series largas y controladas acostumbran al cuerpo a aguantar 4:30 sin acumular fatiga.",dur:65,int:"Umbral 4:28-4:32/km · ~11 km",steps:["8' de activación de cadera (ver Foco).","Calentamiento: 15' en Z1-Z2 + 4 rectas de 80 m.","Principal: 3×2 km a 4:28-4:32/km con 2' de trote. La primera a 4:32, controlada. En cinta, 1 % de inclinación.","Vuelta a la calma: 10' muy suave.","Es umbral, no 10K: acaba sintiendo que podrías hacer una cuarta."]}],
+ meals:[
+ {t:"09:00",k:"Desayuno",txt:"Overnight oats con manzana y canela, con un yogur sin lactosa."},
+ {t:"11:30",k:"Media mañana",txt:"Tostada con pavo."},
+ {t:"13:30",k:"Comida",txt:"Poke bowl de arroz con atún, mango, pepino y salsa de soja (sin aguacate, que corres por la tarde)."},
+ {t:"17:15",k:"Merienda preentreno",txt:"Tostada de pan blanco con miel y un plátano."},
+ {t:"21:00",k:"Cena de recuperación",txt:"Wok de fideos de arroz con ternera y zanahoria. La ternera aporta hierro.",sweet:"Plátano a la plancha con canela y cacao."}]},
+{date:"2026-12-02",load:"Moderado",plate:"1/3 a 1/2",ch:"~260 g",prot:"85-100 g",
+ sessions:[
+ {t:"07:00",sport:"fuerza",title:"Pliometría y unilaterales",why:"Rigidez del tendón y economía de carrera, y equilibrar la cadera izquierda con trabajo a una pierna.",dur:60,int:"Calidad, poco volumen",steps:["Tu sesión planificada.","Hoy prioriza calidad de contactos: si el gemelo o el glúteo izquierdo protestan, recorta saltos, no unilaterales."]},
+ {t:"19:00",sport:"bici",title:"Rodillo de cadencia",km:33,why:"Pasar de 80 a 85-90 rpm de forma natural: menos carga muscular en la bici y piernas más frescas para correr después.",dur:75,int:"Z2 110-122 W · 90-110 rpm",steps:["Calentamiento: 15' de 95 a 120 W a 85-90 rpm.","Técnica a una pierna: 4×(1' derecha + 1' izquierda a 60-70 W y 75-80 rpm + 2' con las dos a 90 rpm). Fíjate si la izquierda tironea arriba.","Principal: 5×(3' a 105-110 rpm con 115-120 W + 2' a 85 rpm con 110 W).","Z2 sostenida: 15' a 115-122 W y 90 rpm.","Vuelta a la calma: 5' suave."]}],
+ meals:[
+ {t:"06:30",k:"Preentreno",txt:"Café y un plátano."},
+ {t:"08:30",k:"Desayuno",txt:"Porridge de cacao con plátano y crema de cacahuete."},
+ {t:"11:30",k:"Media mañana",txt:"Queso curado con membrillo y unas uvas."},
+ {t:"13:30",k:"Comida",txt:"Lentejas estofadas con arroz, zanahoria y huevo duro. Buen día para legumbres: no corres hasta el viernes."},
+ {t:"17:15",k:"Merienda preentreno",txt:"Barrita casera de avena y dátiles. Durante la bici: isotónica."},
+ {t:"21:00",k:"Cena",txt:"Shakshuka con pan.",sweet:"Fresas con chocolate negro."}]},
+{date:"2026-12-03",load:"Duro",plate:"1/2",ch:"310-365 g",prot:"90-100 g",
+ sessions:[
+ {t:"07:00",sport:"fuerza",title:"Fuerza · pierna",why:"Fuerza máxima para proteger tendones y cadera y empujar más vatios en la bici.",dur:60,int:"Tu rutina",steps:["Tu sesión de pierna planificada.","Más de 10 h hasta la bici: margen suficiente para el VO2máx."]},
+ {t:"19:00",sport:"bici",title:"VO2máx 30/15",km:26,why:"Subir el techo aeróbico para que tu FTP de 162 W pueda crecer. Los 15\" de descanso te mantienen mucho tiempo cerca del VO2máx.",dur:60,int:"30\" a 195-205 W",steps:["Calentamiento: 12' en Z2 + 3×1' a 100 rpm subiendo carga + 2×30\" a 190 W con 1' suave.","Principal: 3 series de 10×(30\" a 195-205 W + 15\" a 80-90 W), 5' suave entre series. Cadencia 95 rpm o más.","Vuelta a la calma: 10' suave.","Si en la 2ª serie no sostienes 190 W, haz solo 2. Mejor 2 buenas que 3 malas."]}],
+ meals:[
+ {t:"06:30",k:"Preentreno",txt:"Café y tortita de maíz con mermelada."},
+ {t:"08:30",k:"Desayuno",txt:"Tostadas con huevos revueltos y jamón, y una fruta. Buena proteína tras la pierna."},
+ {t:"11:30",k:"Media mañana",txt:"Skyr sin lactosa con fruta y nueces."},
+ {t:"13:30",k:"Comida",txt:"Ñoquis con tomate, albahaca y pollo desmenuzado."},
+ {t:"17:30",k:"Merienda preentreno",txt:"Tostada de pan blanco con mermelada y medio plátano. Durante: isotónica, el VO2máx gasta mucho glucógeno."},
+ {t:"21:00",k:"Cena de recuperación",txt:"Tacos de tortilla de maíz con pescado blanco a la plancha, tomate y lima, con arroz.",sweet:"Yogur sin lactosa con miel."}]},
+{date:"2026-12-04",load:"Moderado",plate:"1/3 a 1/2",ch:"~260 g",prot:"85-100 g",
+ sessions:[
+ {t:"07:00",sport:"carrera",title:"Rodaje Z2",km:7.5,why:"Sumar kilómetros sin fatiga y llegar fresca a la tirada del sábado.",dur:45,int:"Pulso ≤158 · ~7,5 km",steps:["40' en Z2 con pulso ≤158, al ritmo que salga (5:40-6:10/km).","Últimos 5': 4×20\" de rectas sueltas con 40\" trotando.","Es de noche: frontal y chaleco reflectante, o cinta."]},
+ {t:"18:00",sport:"natacion",title:"Natación del club",km:2.4,why:"Volumen a ritmo de CSS en grupo, sin vaciarte antes de la tirada.",dur:60,int:"Máximo a CSS 2:00/100 · ~2.400 m",steps:["Lo que marque el club, pero el principal como mucho a CSS, no a tope: mañana hay tirada.","Si vas por libre: 400 calentamiento + 8×50 progresivos + 10×100 a 2:00-2:02 con 15\" + 200 suave."]}],
+ meals:[
+ {t:"06:15",k:"Preentreno",txt:"Café, tortita de maíz con mermelada y medio plátano."},
+ {t:"08:30",k:"Desayuno",txt:"Torrija exprés (pan mojado en leche sin lactosa y huevo, a la sartén) con frutos rojos."},
+ {t:"11:30",k:"Media mañana",txt:"Yogur sin lactosa con fruta."},
+ {t:"13:00",k:"Comida",txt:"Fideuá de marisco, con el alioli aparte y poco. Poca grasa antes de nadar."},
+ {t:"19:15",k:"Merienda de recuperación",txt:"Al salir del agua: bocadillo de tortilla francesa y una fruta, o batido de plátano y cacao."},
+ {t:"21:00",k:"Cena víspera de tirada",txt:"Pollo teriyaki con arroz jazmín y zanahoria. Conocido y suave, sin legumbres.",sweet:"Dátiles rellenos de crema de cacahuete."}]},
+{date:"2026-12-05",load:"Largo",plate:"1/2",ch:"310-365 g",prot:"90-100 g",
+ sessions:[
+ {t:"10:00",sport:"carrera",title:"Tirada larga con progresivos",km:16.5,why:"Construir resistencia para los 21 km y practicar el ritmo de media con las piernas ya cansadas, como en el final de Alicante.",dur:90,int:"Z2 + 2×6' a 4:40-4:45/km · ~16 km",steps:["8' de activación de cadera antes de salir.","0:00-0:50: Z2 a 5:45-5:55/km. Recorrido con 100-150 m de desnivel, como Alicante.","0:50-1:10: Z2 alta a 5:20-5:30/km.","1:10-1:26: 2×6' a 4:40-4:45/km (ritmo media) con 2' suave entre medias.","1:26-1:30: suelto.","Gel: medio en el min 40-45 y otro medio hacia la 1:10."]}],
+ meals:[
+ {t:"07:45",k:"Desayuno",txt:"Tostadas de pan blanco con mermelada o miel, un plátano y café, como antes de los 10 km."},
+ {t:"10:00",k:"Durante",txt:"Agua. Medio gel de 226ers en el min 40-45 y otro medio hacia la 1:10."},
+ {t:"12:00",k:"Recuperación",txt:"Batido de plátano y cacao con proteína, en menos de 1 h."},
+ {t:"14:00",k:"Comida",txt:"Hamburguesa casera de ternera en pan brioche con patatas al horno. Si coméis fuera, algo parecido."},
+ {t:"17:30",k:"Merienda",txt:"Bizcocho de plátano y avena."},
+ {t:"21:00",k:"Cena",txt:"Arroz al curry suave con langostinos y piña (víspera de 2:30 de bici).",sweet:"Tu dulce favorito."}]},
+{date:"2026-12-06",load:"Largo",plate:"1/2",ch:"310-365 g",prot:"85-100 g",
+ sessions:[
+ {t:"10:00",sport:"bici",title:"Fondo Z2 en exterior",km:62,why:"Base aeróbica de bici, la clave del 70.3, y practicar comer y beber pedaleando.",dur:150,int:"105-122 W · subidas ≤146 W · ~60-65 km",steps:["Fuera, carretera o gravel, ruta con poco desnivel para mantener Z2.","Todo en Z2 a 85-90 rpm. En subidas no pases de 146 W: baja piñón y sube cadencia.","Cada 30', 1' a 100-105 rpm.","Piernas cargadas de la tirada: es normal, no compenses apretando."]}],
+ meals:[
+ {t:"08:00",k:"Desayuno",txt:"Pancakes de avena y plátano con sirope, y café (unas 2 h antes)."},
+ {t:"10:00",k:"Durante",txt:"Isotónica desde el inicio + bidón de agua. Desde el min 45, cada 30-45': gominolas, medio gel o bocadillito de pan blanco con membrillo (30-45 g CH/h)."},
+ {t:"13:00",k:"Recuperación",txt:"Skyr sin lactosa con mango y granola."},
+ {t:"14:30",k:"Comida",txt:"Pulpo a la gallega con cachelos, o paella si coméis fuera."},
+ {t:"18:00",k:"Merienda",txt:"Yogur sin lactosa con frutos rojos y nueces. Por la tarde: hornea el bizcocho o las barritas de la semana."},
+ {t:"21:00",k:"Cena",txt:"Crema de calabaza con jengibre, huevo poché y una tostada. Algo más ligera.",sweet:"Dos onzas de chocolate negro."}]}
+],
+focus:["Psoas y glúteo izquierdo: antes del martes y del sábado, 8' de activación. Psoas de rodilla con glúteo apretado 2×45\" por lado, puente a una pierna 2×10, monster walk con banda 2×12 y 90/90 de cadera 1'.","Lo suave, suave: viernes y domingo se miden por pulso y vatios, no por sensaciones.","Si vuelve el catarro o notas fatiga rara, quita el 30/15 del jueves antes que la tirada del sábado."],
+shopping:{"Proteína":["2 docenas de huevos","Pechugas de pollo","Ternera en tiras","Carne picada de ternera","Pavo en lonchas","Merluza","Pescado blanco para tacos","Pulpo cocido","Gambas","Langostinos","Marisco para fideuá","Atún para poke","Jamón serrano"],"Legumbres":["Lentejas"],"Sin lactosa":["Yogures y skyr sin lactosa","Leche sin lactosa","Queso curado","Parmesano"],"Carbohidratos":["Pan blanco","Pan brioche","Tortitas de maíz y de arroz","Tortillas de maíz","Avena","Granola","Arroz normal, jazmín y de risotto","Fideos de arroz","Fideos de fideuá","Ñoquis","Patatas"],"Fruta":["Plátanos (muchos)","Manzanas","Mango","Fresas y frutos rojos","Uvas","Piña","Limones y limas","Dátiles"],"Verdura":["Calabaza","Zanahoria","Pimientos","Tomates","Pepino","Aguacate","Jengibre","Verdura para papillote"],"Despensa":["Tomate triturado","Aceite de oliva","Miel","Sirope","Mermelada","Membrillo","Crema de cacahuete","Nueces","Semillas","Cacao puro","Chocolate negro","Salsa de soja y teriyaki","Curry suave","Canela"],"Deporte":["Isotónica","Geles 226ers","Gominolas","Creatina (3-5 g/día)"]}
+},"2026-12-07":{
+phase:"Bloque 1 · Base y construcción · semana 2 de 3",
+goal:"Seguir cargando: cuestas cortas en carrera (fuerza específica para el desnivel de Alicante), sweet spot en bici, tirada a ~17 km con 2×8' a ritmo de media y fondo de bici de 2:45. Martes festivo: la calidad de carrera va por la mañana y con luz.",
+days:[
+{date:"2026-12-07",load:"Suave",plate:"1/3",ch:"155-210 g",prot:"85-100 g",
+ sessions:[
+ {t:"07:00",sport:"fuerza",title:"Fuerza · brazo",why:"Tren superior para la brazada y la postura en la bici, en un día de recuperación tras el fin de semana.",dur:60,int:"Tu rutina",steps:["Tu sesión de brazo planificada.","Suma 8' de core al final: plancha frontal y lateral, dead bug y pallof press."]},
+ {t:"17:00",sport:"natacion",title:"Natación técnica",km:1.8,why:"Recuperación activa tras la bici del domingo y eficiencia de brazada: nadar más largo con el mismo gasto.",dur:45,int:"Aeróbico 2:08-2:12/100 m · 1.800 m",steps:["Calentamiento: 300 libre suave + 4×50 estilos, 15\" desc.","Técnica: 8×50 (25 ejercicio + 25 nado), 15\" desc. Alterna 6-1-6 de costado, cremallera, puño cerrado y brazada larga contando.","Principal: 3×(200 a 2:10/100 con 30\" desc.). Respira cada 3 en el primero y cada 2-3 a tu gusto en los otros.","Patada: 4×50 con tabla, suave.","Vuelta a la calma: 200 muy suave."]}],
+ meals:[
+ {t:"06:30",k:"Preentreno",txt:"Solo café, o café con un dátil si te levantas con hambre."},
+ {t:"09:00",k:"Desayuno",txt:"Tostadas de pan integral con tortilla francesa de 2 huevos, tomate y una mandarina."},
+ {t:"11:30",k:"Media mañana",txt:"Skyr sin lactosa con nueces y canela."},
+ {t:"13:30",k:"Comida",txt:"Crema de calabaza y pechuga de pollo a la plancha con quinoa (1/3 del plato) y ensalada."},
+ {t:"16:15",k:"Merienda preentreno",txt:"Tortita de arroz con crema de cacahuete y medio plátano."},
+ {t:"21:00",k:"Cena",txt:"Merluza al horno con patata panadera (porción pequeña) y judías verdes.",sweet:"Dos onzas de chocolate negro."}]},
+{date:"2026-12-08",load:"Duro",plate:"1/2",ch:"310-365 g",prot:"90-100 g",
+ sessions:[
+ {t:"10:00",sport:"carrera",title:"Cuestas 8×75\"",km:10,why:"Fuerza específica y potencia aeróbica sin el impacto de las series en llano. Prepara las subidas de Alicante y obliga a subir cadencia y a empujar con glúteo.",dur:60,int:"Cuestas a RPE 8 · FC hasta 178-180 · ~10 km",steps:["8' de activación de cadera (ver Foco).","Calentamiento: 15' en Z2 (5:45-6:00/km) + 4 rectas de 80 m en llano.","Principal: 8×75\" subiendo una cuesta del 5-7 % a RPE 8 (fuerte pero controlado, igual de rápido en la última que en la primera). Bajada trotando muy suave como recuperación (unos 2').","Técnica en la cuesta: pasos cortos y rápidos, braceo activo, empuja con el glúteo, cadera alta. Nada de alargar zancada.","Vuelta a la calma: 12' muy suave en llano.","Si el psoas izquierdo da un pinchazo, para esa cuesta y haz 2' de 90/90. Si se repite, termina la sesión."]}],
+ meals:[
+ {t:"08:00",k:"Desayuno preentreno",txt:"Tostada de pan blanco con miel y plátano, y café. Desayuno ligero 2 h antes."},
+ {t:"11:30",k:"Recuperación",txt:"Batido: bebida de avena, plátano, 2 cucharadas de cacao y 25 g de proteína o un skyr sin lactosa."},
+ {t:"14:00",k:"Comida de festivo",txt:"Arroz al horno o paella de pollo y verduras (1/2 del plato de arroz) con ensalada.",sweet:"Piña natural con un poco de coco rallado."},
+ {t:"17:30",k:"Merienda",txt:"Tostada con jamón serrano y tomate, y una manzana."},
+ {t:"21:00",k:"Cena",txt:"Tortilla de patata con ensalada de tomate y atún.",sweet:"Yogur sin lactosa con mermelada."}]},
+{date:"2026-12-09",load:"Moderado",plate:"1/3 a 1/2",ch:"~260 g",prot:"85-100 g",
+ sessions:[
+ {t:"07:00",sport:"fuerza",title:"Pliometría y unilaterales",why:"Rigidez del tendón y economía de carrera, y equilibrar la cadera izquierda trabajando a una pierna.",dur:60,int:"Calidad, poco volumen",steps:["Tu sesión planificada.","Tras las cuestas de ayer, si el gemelo o el glúteo izquierdo están cargados, recorta saltos y mantén los unilaterales."]},
+ {t:"19:00",sport:"bici",title:"Rodillo Z2 con bloques de cadencia",km:35,why:"Base aeróbica y adaptar poco a poco tu cadencia natural, sin que se dispare el pulso.",dur:75,int:"Z2 108-120 W · bloques a 85-88 rpm",steps:["Calentamiento: 10' de 90 a 115 W a la cadencia que te salga.","Principal: 6×(5' a 110-118 W y 85-88 rpm + 3' a 110 W a tu cadencia natural, 75-80 rpm).","Z2 sostenida: 10' a 115-120 W a 80 rpm.","Vuelta a la calma: 5' suave.","Si el pulso pasa de 150 en los bloques de cadencia, baja a 82-84 rpm."]}],
+ meals:[
+ {t:"06:30",k:"Preentreno",txt:"Café y un plátano pequeño."},
+ {t:"08:30",k:"Desayuno",txt:"Porridge de avena con bebida sin lactosa, manzana rallada, canela y crema de cacahuete."},
+ {t:"11:30",k:"Media mañana",txt:"Bocadillo pequeño de pavo y tomate."},
+ {t:"13:30",k:"Comida",txt:"Garbanzos salteados con espinacas, huevo duro y pimentón, con pan. Hoy sí: la bici es a las 19:00 y es suave.",sweet:"Una mandarina y una onza de chocolate negro."},
+ {t:"17:30",k:"Merienda preentreno",txt:"Tortitas de maíz con mermelada y un puñado de uvas."},
+ {t:"21:00",k:"Cena",txt:"Pollo al curry suave con leche de coco y arroz basmati (1/3 del plato) y verduras.",sweet:"Plátano con canela."}]},
+{date:"2026-12-10",load:"Duro",plate:"1/2",ch:"310-365 g",prot:"90-100 g",
+ sessions:[
+ {t:"07:00",sport:"fuerza",title:"Fuerza · pierna",why:"Fuerza máxima para proteger tendones y cadera y empujar más vatios. Mismo día que la sesión dura de bici, como manda la regla.",dur:60,int:"Tu rutina",steps:["Tu sesión de pierna planificada.","Más de 10 h hasta la bici: margen suficiente para el sweet spot."]},
+ {t:"19:00",sport:"bici",title:"Sweet spot 3×12'",km:30,why:"El sweet spot es el trabajo que más FTP da por hora y es tu prioridad del año en bici. Además se parece mucho al esfuerzo del 70.3.",dur:65,int:"145-150 W (sweet spot) · 85-90 rpm",steps:["Calentamiento: 12' en Z2 subiendo de 100 a 120 W + 3×30\" a 100 rpm con 30\" suave.","Principal: 3×12' a 145-150 W con 4' a 100 W entre series. Cadencia 85-90 rpm; si se dispara el pulso, a 80-85.","Pulso orientativo: que no pase de 170 al final de la tercera.","Vuelta a la calma: 8' suave.","Si la pierna de la mañana te pesa mucho, haz 3×10' en vez de 3×12'."]}],
+ meals:[
+ {t:"06:30",k:"Preentreno",txt:"Solo café, o café con una tortita de maíz con mermelada."},
+ {t:"08:30",k:"Desayuno",txt:"Tostadas de pan con huevos revueltos, aguacate y un kiwi."},
+ {t:"11:30",k:"Media mañana",txt:"Skyr sin lactosa con granola y frutos rojos."},
+ {t:"13:30",k:"Comida",txt:"Pasta con boloñesa de ternera (1/2 del plato de pasta) y ensalada. La ternera aporta hierro.",sweet:"Dos dátiles con una nuez."},
+ {t:"17:30",k:"Merienda preentreno",txt:"Pan blanco con miel y un plátano."},
+ {t:"21:00",k:"Cena de recuperación",txt:"Fajitas de pollo con pimientos y cebolla en tortillas de maíz, con guacamole.",sweet:"Fresas con un chorrito de sirope."}]},
+{date:"2026-12-11",load:"Moderado",plate:"1/3 a 1/2",ch:"~260 g",prot:"85-100 g",
+ sessions:[
+ {t:"07:00",sport:"carrera",title:"Rodaje Z2",km:7.5,why:"Sumar kilómetros sin fatiga y llegar fresca a la tirada del sábado.",dur:45,int:"Pulso ≤158 · ~7,5 km",steps:["40' en Z2 con pulso ≤158, al ritmo que salga (5:40-6:10/km).","Últimos 5': 4×20\" de rectas sueltas a cadencia alta (más de 175) con 40\" trotando.","Es de noche: frontal y chaleco reflectante, o cinta."]},
+ {t:"18:00",sport:"natacion",title:"Natación del club",km:2.4,why:"Volumen a ritmo de CSS en grupo, sin vaciarte antes de la tirada.",dur:60,int:"Máximo a CSS 2:00/100 · ~2.400 m",steps:["Lo que marque el club, pero el principal como mucho a CSS, no a tope: mañana hay tirada.","Si vas por libre: 400 calentamiento + 8×50 progresivos + 5×200 a 2:02-2:05 con 20\" + 200 suave."]}],
+ meals:[
+ {t:"06:30",k:"Preentreno",txt:"Solo café, o café con un dátil."},
+ {t:"08:30",k:"Desayuno",txt:"Tostadas de pan con pavo, tomate y aceite, y un zumo de naranja."},
+ {t:"11:30",k:"Media mañana",txt:"Un puñado de frutos secos y una pera."},
+ {t:"13:30",k:"Comida",txt:"Lentejas con verduras y arroz, y un filete de pollo pequeño."},
+ {t:"17:00",k:"Merienda preentreno",txt:"Yogur sin lactosa con avena y miel."},
+ {t:"21:00",k:"Cena de carga suave",txt:"Ñoquis con salsa de tomate y gambas, y ensalada. Hidrato extra para la tirada.",sweet:"Manzana asada con canela."}]},
+{date:"2026-12-12",load:"Largo",plate:"1/2",ch:"310-365 g",prot:"90-100 g",
+ sessions:[
+ {t:"10:00",sport:"carrera",title:"Tirada larga con 2×8' a ritmo de media",km:17.5,why:"Subir de 16 a 17-17,5 km y alargar los bloques a ritmo de media con las piernas ya cansadas, como en el final de Alicante.",dur:100,int:"Z2 + 2×8' a 4:40-4:45/km · ~17,5 km",steps:["8' de activación de cadera antes de salir.","0:00-0:55: Z2 a 5:45-5:55/km. Recorrido con 120-150 m de desnivel, como Alicante.","0:55-1:15: Z2 alta a 5:20-5:30/km.","1:15-1:34: 2×8' a 4:40-4:45/km con 3' suave entre medias. Que no salgan más rápidos: hoy el objetivo es aguantar el ritmo de la media, no batirlo.","1:34-1:40: suelto.","Gel: medio en el minuto 40-45, medio hacia la 1:05 y medio antes del primer bloque si lo necesitas.","Bebe 400-500 ml por el camino si hace sol."]}],
+ meals:[
+ {t:"08:00",k:"Desayuno preentreno",txt:"Pan blanco con mermelada y plátano, y café. 2 h antes de salir."},
+ {t:"10:00",k:"Durante",txt:"Gel o medio gel cada 25-30' desde el minuto 40, y agua o isotónica."},
+ {t:"12:00",k:"Recuperación",txt:"Batido de bebida de avena, plátano y cacao con proteína, o un bocadillo de jamón y un zumo."},
+ {t:"14:30",k:"Comida fuera",txt:"Come fuera con margen: un plato con arroz, pasta o patata y una proteína (carne, pescado, huevo). Pide sin queso ni nata.",sweet:"Postre del restaurante si te apetece, sin lactosa (sorbete o fruta)."},
+ {t:"18:00",k:"Merienda",txt:"Tostada con crema de cacahuete y plátano."},
+ {t:"21:30",k:"Cena",txt:"Hamburguesa de ternera en pan con patatas al horno y ensalada (fuera o en casa).",sweet:"Dos onzas de chocolate negro."}]},
+{date:"2026-12-13",load:"Largo",plate:"1/2",ch:"310-365 g",prot:"85-100 g",
+ sessions:[
+ {t:"10:00",sport:"bici",title:"Fondo Z2 · 2:45",km:70,why:"Base aeróbica de bici, la clave del 70.3, y practicar comer y beber pedaleando.",dur:165,int:"105-122 W · subidas ≤146 W · ~65-75 km",steps:["Fuera si puedes: carretera o gravel, ruta con poco desnivel para mantener Z2.","Todo en Z2 a 82-88 rpm. En subidas no pases de 146 W: baja piñón y sube cadencia.","Cada 30', 1' a 95-100 rpm.","Come cada 30': 30-45 g de hidratos por hora (barrita, plátano, gel o gominolas). Un bidón por hora.","Si es rodillo: 2:15 bastan. Usa una sesión de Z2 con la app de FTP en 150 W para que los picos no pasen de 146 W.","Piernas cargadas de la tirada: es normal, no compenses apretando."]}],
+ meals:[
+ {t:"08:00",k:"Desayuno preentreno",txt:"Porridge de avena con plátano, miel y crema de cacahuete, y café."},
+ {t:"10:00",k:"Durante",txt:"30-45 g de hidratos por hora: un plátano, una barrita, gominolas o un gel. Bidón con sales."},
+ {t:"13:30",k:"Recuperación y comida fuera",txt:"Plato con arroz, pasta o patata y proteína. Si hay menú, primero de pasta o arroz y segundo de carne o pescado.",sweet:"Fruta o sorbete."},
+ {t:"17:30",k:"Merienda",txt:"Bocadillo pequeño de tortilla o de pavo, y una pieza de fruta."},
+ {t:"21:00",k:"Cena",txt:"Sopa de fideos con pollo y verduras, y huevos a la plancha con pan.",sweet:"Yogur sin lactosa con miel y canela."}]}],
+focus:["Cuestas del martes: es la sesión con más riesgo para el psoas izquierdo. Activación de 8' antes (psoas de rodilla con glúteo apretado 2×45\" por lado, puente a una pierna 2×10, monster walk con banda 2×12 y 90/90 de cadera 1') y pasos cortos al subir.","La tirada del sábado manda el ritmo, no tú: los 2×8' a 4:40-4:45, aunque te sientas con fuerzas para más. El día de Alicante te lo agradecerás.","Bici: cadencia poco a poco. Bloques a 85-88 rpm y el resto a tu cadencia natural; si el pulso sube más de 10 ppm, baja unas rpm."],
+shopping:{"Proteína":["2 docenas de huevos","Pechugas de pollo","Ternera picada","Hamburguesas de ternera","Pavo en lonchas","Jamón serrano","Merluza","Gambas","Atún en lata"],"Legumbres":["Lentejas","Garbanzos cocidos"],"Sin lactosa":["Skyr y yogures sin lactosa","Bebida de avena o leche sin lactosa"],"Carbohidratos":["Pan blanco e integral","Tortitas de maíz y de arroz","Tortillas de maíz","Avena","Granola","Arroz basmati y de paella","Quinoa","Pasta","Ñoquis","Fideos finos","Patatas"],"Fruta":["Plátanos (muchos)","Manzanas","Mandarinas","Naranjas","Kiwis","Peras","Piña","Fresas y frutos rojos","Uvas","Dátiles"],"Verdura":["Calabaza","Espinacas","Judías verdes","Pimientos","Cebolla","Tomates","Aguacate","Verdura para curry"],"Despensa":["Tomate triturado","Leche de coco","Curry suave","Pimentón","Aceite de oliva","Miel","Mermelada","Sirope","Crema de cacahuete","Nueces y frutos secos","Coco rallado","Cacao puro","Chocolate negro","Canela"],"Deporte":["Isotónica o sales","Geles","Gominolas","Barritas","Creatina (3-5 g/día)"]}
+}};
+{
+const SP={natacion:{n:"Natación",c:"var(--swim)",b:"var(--swimbg)"},bici:{n:"Bici",c:"var(--bike)",b:"var(--bikebg)"},carrera:{n:"Carrera",c:"var(--run)",b:"var(--runbg)"},fuerza:{n:"Fuerza",c:"var(--str)",b:"var(--strbg)"},otro:{n:"Otro",c:"var(--mint)",b:"var(--mintbg)"}};
+const DOW=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const pd=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const mondayOf=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+const hm=m=>{m=Math.round(+m||0);return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const $=id=>document.getElementById(id);
+const TODAY=iso(new Date());
+let weeks=clone(PLAN),state={shop:{}},chat=[],db=null,sample=null,busy=false;
+try{const l=JSON.parse(localStorage.getItem("plan703")||"null");if(l&&typeof l==="object")Object.assign(weeks,l)}catch(e){}
+try{const l=JSON.parse(localStorage.getItem("plan703state")||"null");if(l&&l.shop)state=l}catch(e){}
+let wk=weeks[mondayOf(TODAY)]?mondayOf(TODAY):Object.keys(weeks).sort()[0];
+let sel=weeks[wk]&&weeks[wk].days.some(d=>d.date===TODAY)?TODAY:wk;
+
+/* ---------- biblioteca de comidas ---------- */
+const LIB={
+pre:{n:"Antes de entrenar temprano",why:"Poca cantidad, carbohidrato rápido y nada de fibra ni grasa.",o:["Solo café (vale para fuerza o sesiones suaves de menos de 1 h; si es intensa o larga, añade algo)","Café y tortita de maíz con mermelada","Café y un plátano","Café y 2 dátiles","Café y tostada de pan blanco con miel"]},
+desayuno:{n:"Desayuno",why:"Carbohidrato para recargar y 20-30 g de proteína.",o:["Tortitas (pancakes) de avena y plátano con sirope y frutos rojos","Porridge de cacao con plátano y crema de cacahuete","Tostada con aguacate, huevo poché y semillas, y una fruta","Bowl de skyr sin lactosa con granola, mango y coco","Overnight oats con manzana y canela, con un yogur sin lactosa","Torrija exprés (pan, leche sin lactosa y huevo) con frutos rojos","Tostadas con huevos revueltos y jamón, y una fruta","Avena con leche sin lactosa, plátano y crema de cacahuete"]},
+media:{n:"Media mañana",why:"Algo de proteína y carbohidrato: entre desayuno y comida pasan más de 4 h.",o:["Yogur o skyr sin lactosa con fruta y nueces","Tostada con jamón o pavo","Una fruta con un puñado de frutos secos","Tortita de maíz con queso curado","Queso curado con membrillo y unas uvas","Yogur sin lactosa con compota de manzana y canela"]},
+comida:{n:"Plato con buen carbohidrato",why:"Para cargar antes de entrenar o recuperar después. Mitad del plato de carbohidrato en días duros.",o:["Poke bowl de arroz con atún o gambas, mango, pepino y salsa de soja","Risotto de calabaza con gambas y parmesano","Ñoquis con tomate, albahaca y pollo desmenuzado","Pollo teriyaki con arroz jazmín y zanahoria salteada","Tacos de tortilla de maíz con pollo o pescado a la plancha, tomate y lima","Wok de fideos de arroz con ternera y zanahoria","Arroz al curry suave con langostinos y piña","Patata asada rellena de atún, maíz y tomate","Pizza casera de base fina con tomate, jamón y queso curado","Hamburguesa casera de ternera en pan brioche con patatas al horno","Quesadillas de pollo y queso curado","Fideuá de marisco con el alioli aparte y poco","Pasta con pollo, tomate y calabacín"]},
+cena:{n:"Cena de día suave",why:"Proteína, verdura y algo de carbohidrato. Aquí va el pequeño ajuste para bajar grasa, nunca alrededor de los entrenos.",o:["Shakshuka (huevos en salsa de tomate y pimiento) con pan","Crema de calabaza con jengibre y huevo poché","Merluza en papillote con limón y patata","Ceviche con boniato","Brochetas de pollo marinado en yogur sin lactosa con cuscús","Pulpo a la gallega con cachelos","Revuelto de setas y gambas con pan","Ensalada templada de lentejas con huevo y pimiento asado (no la víspera de correr)","Dorada al horno con patata y crema de calabacín"]},
+merienda:{n:"Merienda",why:"Si entrenas después, que sea baja en fibra y grasa. Si entrenaste antes, con proteína.",o:["Batido de plátano, cacao y crema de cacahuete con leche sin lactosa","Tortita de arroz con crema de cacahuete y fresas","Bizcocho casero de plátano y avena","Barrita casera de avena y dátiles","Queso curado con membrillo y uvas","Hummus con palitos de pan","Yogur sin lactosa con compota de manzana y canela"]},
+prem:{n:"Merienda antes de entrenar",why:"1-2 h antes de la sesión: carbohidrato fácil, poca fibra y poca grasa.",o:["Tostada de pan blanco con miel y un plátano","Tostada de pan blanco con mermelada y medio plátano","Barrita casera de avena y dátiles","Tortita de arroz con mermelada y un plátano","Bizcocho de plátano y avena","Yogur sin lactosa con miel y medio plátano"]},
+dulce:{n:"Tu dulce",why:"Forma parte del plan: evita antojos y suma carbohidrato.",o:["Dátiles rellenos de crema de cacahuete con un toque de chocolate","Plátano a la plancha con canela y cacao","Manzana asada con canela","Fresas con chocolate negro fundido","Mousse rápida de yogur sin lactosa con cacao y miel","Dos onzas de chocolate negro","Yogur sin lactosa con miel"]}};
+function catOf(m,d){const k=(m.k||"").toLowerCase();
+ if(k.includes("merienda")&&(k.includes("pre")))return "prem";
+ if(k.includes("preentreno"))return "pre";
+ if(k.includes("desayuno"))return "desayuno";if(k.includes("media"))return "media";
+ if(k.includes("merienda"))return "merienda";if(k.includes("comida"))return "comida";
+ if(k.includes("cena"))return /Duro|Largo/.test(d.load)||k.includes("recuper")||k.includes("víspera")?"comida":"cena";
+ return null}
+const DAYTYPE={Descanso:{f:.25,ch:"3-4 g/kg",t:"Proteína igual que siempre, más verdura y fruta. Descanso no es comer menos."},Suave:{f:.33,ch:"3-4 g/kg · 155-210 g",t:"Como el de descanso, más un snack si hay sesión."},Moderado:{f:.42,ch:"5 g/kg · ~260 g",t:"Preentreno y recuperación siempre. Carbohidrato entre un tercio y la mitad del plato."},Duro:{f:.5,ch:"6-7 g/kg · 310-365 g",t:"Mitad del plato de carbohidrato, snack entre sesiones y cena con carbohidrato para el día siguiente."},Largo:{f:.5,ch:"6-7 g/kg · 310-365 g",t:"Mitad del plato y combustible durante: 30-60 g de carbohidrato por hora desde los 75-90 min."}};
+
+/* ---------- guardado ---------- */
+const qs={};
+function save(path,data){qs[path]=(qs[path]||Promise.resolve()).then(async()=>{if(!db)return;try{await db.doc(path).set(clone(data))}catch(e){toast("No se ha podido guardar en la nube. Queda guardado en este móvil.")}})}
+function saveWeek(k){if(!weeks[k])return;try{localStorage.setItem("plan703",JSON.stringify(weeks))}catch(e){}save("weeks/"+k,{week:weeks[k]})}
+function saveState(){try{localStorage.setItem("plan703state",JSON.stringify(state))}catch(e){}save("app/state",state)}
+let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2600)}
+
+/* ---------- utilidades de plan ---------- */
+const curDay=()=>{const w=weeks[wk];return w?w.days.find(d=>d.date===sel)||w.days[0]:null};
+const daysTo=s=>Math.max(0,Math.round((pd(s)-pd(TODAY))/864e5));
+const logOf=s=>s.log||(s.done?{st:"hecho",dur:s.dur}:null);
+function weekLabel(k){const a=pd(k),b=pd(addD(k,6));return a.getDate()+" "+MES[a.getMonth()]+" – "+b.getDate()+" "+MES[b.getMonth()]+" "+b.getFullYear()}
+function pie(f,size){const a=f*2*Math.PI,x=46+40*Math.sin(a),y=46-40*Math.cos(a),x2=46+40*Math.sin(a+1.7),y2=46-40*Math.cos(a+1.7);
+ return `<svg viewBox="0 0 92 92" aria-hidden="true" style="width:${size}px;height:${size}px;flex:none"><circle cx="46" cy="46" r="44" style="fill:var(--card);stroke:var(--line);stroke-width:2"/><circle cx="46" cy="46" r="40" style="fill:var(--mintbg)"/><path d="M46 46 L46 6 A40 40 0 ${f>.5?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" style="fill:light-dark(#ffd98a,#c99a2e)"/><path d="M46 46 L${x.toFixed(1)} ${y.toFixed(1)} A40 40 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" style="fill:light-dark(#f7b6c8,#a8506d)"/></svg>`}
+const LEG=`<div class="legend"><span><i style="background:light-dark(#ffd98a,#c99a2e)"></i>Carbohidrato</span><span><i style="background:light-dark(#f7b6c8,#a8506d)"></i>Proteína</span><span><i style="background:var(--mintbg)"></i>Verdura y fruta</span></div>`;
+function ring(a,b){const f=b?a/b:0,C=2*Math.PI*34;return `<svg viewBox="0 0 84 84" aria-hidden="true" style="width:84px;height:84px;flex:none"><circle cx="42" cy="42" r="34" style="fill:none;stroke:var(--soft);stroke-width:12"/>${f>0?`<circle cx="42" cy="42" r="34" transform="rotate(-90 42 42)" style="fill:none;stroke:var(--mint);stroke-width:12;stroke-linecap:round" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}"/>`:""}</svg>`}
+
+
+/* ---------- ejercicios de activación ---------- */
+const fig=(paths,extra="")=>`<svg viewBox="0 0 200 120" aria-hidden="true"><line x1="5" y1="112" x2="195" y2="112" style="stroke:var(--line);stroke-width:4;stroke-linecap:round"/>${extra}<g style="fill:none;stroke:var(--str);stroke-width:7;stroke-linecap:round;stroke-linejoin:round">${paths}</g></svg>`;
+const EX=[
+{n:"Estiramiento de psoas de rodilla",d:"2 × 45\" por lado",svg:fig('<circle cx="92" cy="18" r="9" style="fill:var(--str);stroke:none"/><path d="M92 30 L92 68"/><path d="M92 34 L74 8"/><path d="M92 68 L66 106 L38 106"/><path d="M92 68 L128 68 L128 106 L142 106"/>'),
+ s:["Pon una toalla en el suelo y apoya la rodilla izquierda. El pie derecho va delante, con la rodilla a 90 grados.","Espalda recta. Mete la pelvis: imagina que llevas el ombligo hacia dentro y el coxis hacia abajo.","Aprieta fuerte el glúteo izquierdo. Notarás el estiramiento en la parte delantera de la cadera izquierda, sin moverte.","Si quieres más, adelanta la cadera un par de centímetros, sube el brazo izquierdo y inclínate un poco hacia la derecha.","Aguanta 45 segundos respirando lento y cambia de lado. Empieza y termina por la izquierda."],
+ e:"Error típico: arquear la zona lumbar y echar el tronco hacia delante. Si notas la espalda baja, mete más la pelvis."},
+{n:"Puente de glúteo a una pierna",d:"2 × 10 por lado",svg:fig('<circle cx="22" cy="100" r="9" style="fill:var(--str);stroke:none"/><path d="M34 104 L96 78"/><path d="M96 78 L130 70 L132 108"/><path d="M96 78 L178 58"/><path d="M50 106 L76 108"/>'),
+ s:["Túmbate boca arriba con las rodillas dobladas y los pies apoyados cerca del glúteo, a la anchura de la cadera.","Estira una pierna en línea con el muslo de la otra.","Empuja el suelo con el talón de la pierna apoyada y sube la cadera hasta que hombro, cadera y rodilla formen una línea.","Arriba, aprieta el glúteo 2 segundos. Baja despacio, en unos 3 segundos, sin llegar a apoyar del todo.","10 repeticiones y cambia de pierna. Haz primero la izquierda."],
+ e:"Error típico: que la cadera se caiga hacia el lado de la pierna estirada, o notar el trabajo en el isquio. Acerca un poco el pie al glúteo."},
+{n:"Monster walk con banda",d:"2 × 12 pasos adelante y atrás",svg:fig('<circle cx="100" cy="14" r="9" style="fill:var(--str);stroke:none"/><path d="M100 26 L100 60"/><path d="M100 34 L80 52 M100 34 L120 52"/><path d="M92 60 L74 84 L80 110"/><path d="M108 60 L126 84 L120 110"/>','<line x1="76" y1="80" x2="124" y2="80" style="stroke:var(--acc);stroke-width:5"/><path d="M150 100 L172 76 M164 76 L172 76 L172 84" style="fill:none;stroke:var(--mute);stroke-width:3;stroke-linecap:round"/>'),
+ s:["Ponte una banda elástica justo por encima de las rodillas. Si la quieres más dura, en los tobillos.","Pies a la anchura de la cadera, rodillas algo dobladas, como en media sentadilla. Espalda recta.","Da pasos cortos en diagonal hacia delante: derecha, izquierda, derecha… manteniendo la banda siempre tensa.","Empuja las rodillas hacia fuera en todo momento. Notarás el lateral del glúteo.","12 pasos hacia delante y 12 hacia atrás. Dos veces."],
+ e:"Error típico: que las rodillas se vayan hacia dentro o ponerse de pie entre pasos. Mantén la altura."},
+{n:"Movilidad 90/90 de cadera",d:"1' por lado",svg:fig('<circle cx="100" cy="26" r="9" style="fill:var(--str);stroke:none"/><path d="M100 38 L100 84"/><path d="M100 84 L142 92 L150 110"/><path d="M100 88 L64 104 L40 92"/><path d="M100 50 L122 72"/>'),
+ s:["Siéntate en el suelo. La pierna de delante, doblada a 90 grados, con el muslo hacia delante y la espinilla cruzada delante de ti.","La pierna de atrás, también a 90 grados, hacia el lado: muslo hacia fuera y pie hacia atrás.","Con la espalda recta, inclínate desde la cadera sobre la pierna de delante. Aguanta 30 segundos.","Gira las dos rodillas hacia el otro lado para cambiar de postura, sin usar las manos si puedes. Haz 5 cambios lentos.","Termina con 30 segundos sobre el otro lado."],
+ e:"Error típico: redondear la espalda para llegar más lejos. Es mejor menos recorrido con la espalda recta."}];
+const exHtml=x=>`<details class="ex"><summary><span>${esc(x.n)} <span class="dose">${esc(x.d)}</span></span></summary>${x.svg}<ol>${x.s.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="err">${esc(x.e)}</div></details>`;
+
+/* ---------- cabecera y tira ---------- */
+function header(){const hr=new Date().getHours();$("hi").textContent=(hr<14?"Buenos días":hr<21?"Buenas tardes":"Buenas noches")+", Niza";
+ const w=weeks[wk];$("cA").textContent=daysTo("2027-02-15");$("cM").textContent=daysTo("2027-09-19");
+ $("cH").textContent=w?hm(w.days.reduce((a,d)=>a+d.sessions.reduce((b,s)=>b+(+s.dur||0),0),0)):"—";$("phase").textContent=w?w.phase:"Semana sin planificar"}
+function strip(){$("wl").textContent=weekLabel(wk);const w=weeks[wk];
+ $("strip").innerHTML=w?w.days.map((d,i)=>{const all=d.sessions.length,dn=d.sessions.filter(s=>{const l=logOf(s);return l&&l.st!=="no"}).length;
+ return `<button class="dbtn${d.date===sel?" on":""}${d.date===TODAY?" today":""}" data-d="${esc(d.date)}" aria-label="${DOW[i]} ${pd(d.date).getDate()}"><div class="dn">${d.date===TODAY?"Hoy":DOW[i].slice(0,3)}</div><div class="dd">${pd(d.date).getDate()}</div><div class="dots">${d.sessions.map(s=>{const l=logOf(s);return `<i style="background:${(SP[s.sport]||SP.otro).c};${l&&l.st!=="no"?"":"opacity:.35"}"></i>`}).join("")}</div>${all&&dn===all?`<div class="note" style="font-size:11px">hecho</div>`:""}</button>`}).join(""):""}
+
+/* ---------- vista día ---------- */
+function sessCard(s,j){const m=SP[s.sport]||SP.otro,l=logOf(s);
+ const badge=l?(l.st==="hecho"?`<span class="badge ok">Hecho</span>`:l.st==="cambios"?`<span class="badge mod">Hecho con cambios</span>`:`<span class="badge no">No hecho</span>`):"";
+ return `<article class="sess${l&&l.st==="no"?" isdone":""}" style="--c:${m.c};--bgc:${m.b}"><div class="row"><div class="time">${esc(s.t)}</div><div><span class="sp">${m.n} · ${esc(s.dur)} min${s.km?` · ${kmf(s.km)} km`:""}</span>${s.club?` <span class="badge club">Club</span>`:""}<h3>${esc(s.title)}</h3><div class="int">${esc(s.int)}</div></div><div>${badge}</div></div>
+ ${s.why?`<div class="why"><b>Para qué:</b> ${esc(s.why)}</div>`:""}${(s.steps||[]).length?`<ol>${s.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
+ ${l?`<div class="logline">${l.dur?`<b>${esc(l.dur)} min</b>`:""}${l.dist?` · ${esc(l.dist)} km`:""}${l.rpe?` · esfuerzo ${esc(l.rpe)}/10`:""}${l.notes?`<br>${esc(l.notes)}`:""}</div>`:""}
+ <div class="acts"><button class="btn sm pri" data-act="log" data-i="${j}">${l?"Editar registro":"Registrar"}</button><button class="btn sm ghost" data-act="edit" data-i="${j}">Editar sesión</button><button class="btn sm ghost" data-act="askcoach" data-i="${j}">Cambiarla con el coach</button></div></article>`}
+function mealRow(m,j,d){const c=catOf(m,d);return `<div class="meal${m.ok?" eaten":""}"><button class="mchk${m.ok?" on":""}" data-act="eat" data-i="${j}" aria-label="Marcar ${esc(m.k)} como hecha" aria-pressed="${m.ok?"true":"false"}"></button><div class="time">${esc(m.t)}</div><div><div class="mrow"><div class="mk">${esc(m.k)}</div>${c?`<button class="swap" data-act="swap" data-i="${j}">Opciones</button>`:""}</div><div>${esc(m.txt)}</div>${m.sweet?`<div class="mrow" style="margin-top:6px"><span class="sweet" style="margin:0">Dulce: ${esc(m.sweet)}</span><button class="swap" data-act="swapsweet" data-i="${j}">Otro dulce</button></div>`:""}</div></div>`}
+function dayView(){const d=curDay();if(!d){$("dayv").innerHTML=`<div class="empty">Esta semana todavía no está planificada. Pídesela a tu coach (pestaña Coach) o espera al plan del domingo.<div style="margin-top:12px"><button class="btn pri" data-act="newweek">Pedir esta semana al coach</button></div></div>`;return}
+ const i=weeks[wk].days.indexOf(d),dt=pd(d.date),tmin=d.sessions.reduce((a,x)=>a+(+x.dur||0),0),water=(1.8+tmin/60*.6).toFixed(1).replace(".",","),T=DAYTYPE[d.load]||DAYTYPE.Moderado;
+ $("dayv").innerHTML=`<div class="dayhead"><h2 style="margin:0">${DOW[i]} ${dt.getDate()} de ${MES[dt.getMonth()]}</h2><span class="ld ${esc(d.load)}">Día ${esc(d.load).toLowerCase()}</span></div>
+ <div class="keys"><div style="background:var(--runbg)"><b>${tmin?hm(tmin):"Descanso"}</b>de entreno</div><div style="background:var(--foodbg)"><b>${esc(d.ch)}</b>carbohidrato</div><div style="background:var(--strbg)"><b>${esc(d.prot)}</b>proteína</div><div style="background:var(--swimbg)"><b>${water} L</b>de agua aprox.</div></div>
+ <div class="top-actions"><button class="btn pri" data-act="add">+ Añadir entreno (club o extra)</button><button class="btn ghost" data-act="adjust">Reajustar mi semana</button></div>
+ <div class="day"><div><div class="sec"><h3>Entrenamiento</h3><span class="note">${d.sessions.length} ${d.sessions.length===1?"sesión":"sesiones"}</span></div>
+ ${d.sessions.length?d.sessions.map(sessCard).join(""):`<div class="empty">Descanso total. Paseo con el perro, movilidad suave y a recuperar.</div>`}
+ <div class="focus" id="foco"><h3>Foco de la semana</h3><ul>${(weeks[wk].focus||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3 style="margin-top:14px">Cómo hacer la activación de cadera (8')</h3><p class="note" style="margin:4px 0 0">Antes de la calidad del martes y de la tirada del sábado, en este orden. Toca cada ejercicio para ver cómo se hace.</p>${EX.map(exHtml).join("")}</div></div>
+ <div><div class="sec"><h3>Qué comer hoy</h3><span class="note">sin lactosa</span></div><div class="card"><div class="plate">${pie(T.f,96)}<div><b style="font-size:18px">Tu plato: ${esc(d.plate)} de carbohidrato</b><p class="note" style="margin:4px 0 0">${esc(T.t)}</p></div></div>${LEG}
+ <div class="prog" aria-hidden="true"><i style="width:${d.meals.length?d.meals.filter(m=>m.ok).length/d.meals.length*100:0}%"></i></div><div class="note">${d.meals.filter(m=>m.ok).length} de ${d.meals.length} comidas hechas · toca el círculo al terminar cada una</div>
+ ${d.meals.map((m,j)=>mealRow(m,j,d)).join("")}</div>
+ <p class="note">Toca «Opciones» para cambiar cualquier plato por otro equivalente. Agua: 1,8 L de base más 0,5-0,7 L por hora de entreno.</p></div></div>`}
+
+/* ---------- vista semana ---------- */
+const kmf=v=>v?(Math.round(v*10)/10).toString().replace(".",","):"0";
+function weekView(){const w=weeks[wk];if(!w){$("weekv").innerHTML=`<h2>Semana del ${weekLabel(wk)}</h2><div class="empty">Semana sin planificar.</div>`;return}
+ let pl=0,dn=0,load=0,cnt=0,cdone=0;const per={};
+ w.days.forEach(d=>d.sessions.forEach(s=>{const k=SP[s.sport]?s.sport:"otro";per[k]=per[k]||{p:0,d:0,kp:0,kd:0};if(!s.club){pl+=+s.dur||0;per[k].p+=+s.dur||0;per[k].kp+=+s.km||0}cnt++;const l=logOf(s);if(l&&l.st!=="no"){cdone++;const m=+l.dur||+s.dur||0;dn+=m;per[k].d+=m;per[k].kd+=+l.dist||(l.st==="hecho"?+s.km||0:0);load+=m*(+l.rpe||0)}}));
+ const ks=Object.keys(SP).filter(k=>per[k]);const mx=Math.max(1,...ks.map(k=>Math.max(per[k].p,per[k].d)));
+ $("weekv").innerHTML=`<h2>Semana del ${weekLabel(wk)}</h2><p><strong>${esc(w.phase)}.</strong> ${esc(w.goal)}</p>
+ <div class="stat"><div style="background:var(--mintbg)"><b>${cdone}/${cnt}</b>sesiones hechas</div><div style="background:var(--runbg)"><b>${hm(dn)}</b>de ${hm(pl)} planificadas</div><div style="background:var(--strbg)"><b>${load||"—"}</b>carga (min × esfuerzo)</div></div>
+ <div class="card"><h3>Kilómetros de la semana</h3><table class="kmt" style="margin-top:6px"><thead><tr><th>Deporte</th><th>Plan</th><th>Hecho</th><th>Falta</th></tr></thead><tbody>${ks.filter(k=>k!=="fuerza").map(k=>`<tr><td><span style="color:${SP[k].c};font-weight:900">${SP[k].n}</span></td><td>${kmf(per[k].kp)} km</td><td><b>${kmf(per[k].kd)} km</b></td><td>${kmf(Math.max(0,per[k].kp-per[k].kd))} km</td></tr>`).join("")}</tbody></table><p class="note">Lo hecho sale de la distancia que registras. Si marcas «Hecho como el plan» sin distancia, cuento la planificada.</p></div>
+ <div class="card cmp" style="margin-top:18px"><h3>Tiempo: plan frente a hecho</h3>${ks.map(k=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px"><span style="color:${SP[k].c}">${SP[k].n}</span><span>${hm(per[k].d)} <span class="note">de ${hm(per[k].p)}</span></span></div><div class="tr" style="margin-top:4px"><i class="p" style="width:${per[k].p/mx*100}%"></i><i class="d" style="width:${per[k].d/mx*100}%;background:${SP[k].c}"></i></div></div>`).join("")}<p class="note">Gris: planificado. Color: hecho.</p></div>
+ <div class="card" style="margin-top:18px"><h3>Entrenos del club de esta semana</h3><p class="note" style="margin:4px 0 10px">Pega lo que os ha mandado el club. Tu coach los encaja en el plan y ajusta el resto.</p><label class="f"><span>Entrenos del club</span><textarea id="clubtxt" placeholder="Ej.: Martes natación 3.000 m con 10×100 fuertes. Sábado salida en bici 3 h."></textarea></label><button class="btn pri" data-act="clubweek">Encajar en mi semana</button></div>
+ <div class="card" style="margin-top:18px"><h3 style="margin-bottom:6px">Tabla semanal</h3><table class="stack"><thead><tr><th>Día</th><th>Sesiones</th><th>Intensidad</th><th>Comida</th></tr></thead><tbody>${w.days.map((d,i)=>`<tr><td><strong>${DOW[i]} ${pd(d.date).getDate()}</strong><br><span class="ld ${esc(d.load)}">${esc(d.load)}</span></td><td>${d.sessions.map(s=>{const l=logOf(s);return `${esc(s.t)} ${esc(s.title)} (${esc(s.dur)}'${s.km?` · ${kmf(s.km)} km`:""})${l?(l.st==="no"?" · no hecho":" · hecho"):""}`}).join("<br>")||"Descanso"}</td><td>${d.sessions.map(s=>esc(s.int)).join("<br>")}</td><td>${esc(d.plate)} del plato · ${esc(d.ch)}</td></tr>`).join("")}</tbody></table></div>
+ <div class="card shop" style="margin-top:18px"><h3>Lista de la compra</h3>${Object.entries(w.shopping||{}).map(([g,l])=>`<h4>${esc(g)}</h4>${l.map(x=>{const k=wk+"|"+x;return `<label class="${state.shop[k]?"got":""}"><input type="checkbox" data-shop="${esc(k)}"${state.shop[k]?" checked":""}> ${esc(x)}</label>`}).join("")}`).join("")}</div>`}
+
+/* ---------- vista comida ---------- */
+let recCat="comida";
+function foodView(){const d=curDay();const T=d?DAYTYPE[d.load]||DAYTYPE.Moderado:null;
+ $("foodv").innerHTML=`<h2>Tu nutrición</h2><p>Comes para rendir y recuperar primero, disfrutar de la comida después y, poco a poco, bajar grasa sin perder músculo. Nada de contar ni registrar: solo sigue lo que te toca cada día.</p>
+ ${d?`<div class="card" style="margin-bottom:18px"><div class="plate">${pie(T.f,110)}<div><span class="ld ${esc(d.load)}">${DOW[weeks[wk].days.indexOf(d)]}: día ${esc(d.load).toLowerCase()}</span><h3 style="margin-top:8px">${esc(d.plate)} del plato de carbohidrato · ${esc(d.ch)}</h3><p class="note" style="margin:4px 0 0">${esc(T.t)}</p></div></div>${LEG}<div style="margin-top:12px"><a class="btn ghost" href="#hoy" style="display:inline-flex;align-items:center;text-decoration:none">Ver el menú de hoy</a></div></div>`:""}
+ <h3 style="margin-bottom:10px">El plato según el día</h3><div class="daytypes">${Object.entries(DAYTYPE).map(([k,v])=>`<div class="dt card">${pie(v.f,86)}<b>${k}</b><span class="note">${v.ch}</span><p>${v.t}</p></div>`).join("")}</div>
+ <div class="grid2" style="margin-top:18px"><div class="card"><h3>Antes, durante y después</h3><table class="stack"><thead><tr><th>Si entrenas</th><th>Antes</th><th>Después (menos de 1 h)</th></tr></thead><tbody>
+ <tr><td>A las 7:00</td><td>Café y tortita con mermelada, dátil o plátano. Si es larga o intensa, añade plátano o tostada</td><td>Desayuno con 20-30 g de proteína</td></tr>
+ <tr><td>A las 17:00</td><td>Snack pequeño a las 16:00-16:30</td><td>Merienda con proteína y carbohidrato</td></tr>
+ <tr><td>A las 19:00</td><td>Merienda a las 17:00-17:30, baja en fibra y grasa</td><td>Cena con carbohidrato y proteína</td></tr>
+ <tr><td>Más de 1:45</td><td>Desayuno 2 h antes, conocido</td><td>Batido o skyr con fruta</td></tr></tbody></table></div>
+ <div class="card"><h3>Combustible en sesiones largas</h3><p class="note" style="margin:4px 0 10px">A partir de 75-90 min: 30-60 g de carbohidrato por hora. Equivalencias aproximadas:</p><div class="fuel"><div><b>~22 g</b>1 gel</div><div><b>~30 g</b>500 ml de isotónica</div><div><b>~25 g</b>1 plátano</div><div><b>~25 g</b>30 g de gominolas</div><div><b>~30 g</b>bocadillito de pan blanco con membrillo</div><div><b>~18 g</b>3 dátiles</div></div><p class="note">Corriendo, prueba siempre en entreno lo que vayas a tomar en carrera.</p></div></div>
+ <div class="grid2" style="margin-top:18px"><div class="card"><h3>Proteína: 85-100 g al día</h3><p class="note" style="margin:4px 0 8px">En 4 tomas de 20-30 g. Cada una de estas es una toma:</p><ul><li>2-3 huevos</li><li>150 g de skyr o yogur sin lactosa con frutos secos</li><li>100-120 g de carne o pescado</li><li>Un cacito de proteína en polvo</li><li>Lata de atún + tostada con pavo</li></ul></div>
+ <div class="card"><h3>Fin de semana y comer fuera</h3><ul><li>Pide un plato con carbohidrato y proteína: arroz, pasta, paella, pescado con patata.</li><li>Si hay caprichos, que sean después del entreno largo, no antes.</li><li>Si comes mucho al mediodía, cena ligero pero cena.</li><li>Alcohol: lejos de las vísperas de tirada o carrera.</li></ul></div>
+ <div class="card"><h3>Tu dulce de cada día</h3><p class="note" style="margin:4px 0 8px">Después de comer y cenar. No es un premio: es parte del plan y evita los antojos por hambre.</p><ul>${LIB.dulce.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <div class="card" style="background:var(--accbg)"><h3 style="color:var(--acc)">Señales para frenar</h3><p style="margin:6px 0">Cansancio que no se va, peor rendimiento, lesiones repetidas, insomnio, irritabilidad o pensar en la comida todo el rato pueden indicar que comes poco para lo que entrenas (RED-S).</p><p style="margin:0"><b>Si aparecen:</b> come más, díselo a tu coach y pide cita con un dietista-nutricionista deportivo o tu médico.</p></div></div>
+ <div class="card recipes" style="margin-top:18px"><h3>Recetario sin lactosa</h3><p class="note" style="margin:4px 0 0">Platos intercambiables dentro de cada grupo.</p><div class="chips">${Object.entries(LIB).map(([k,v])=>`<button type="button" data-rec="${k}" class="${k===recCat?"on":""}">${esc(v.n)}</button>`).join("")}</div><p style="margin:8px 0 0">${esc(LIB[recCat].why)}</p><div class="rec">${LIB[recCat].o.map(x=>`<div>${esc(x)}</div>`).join("")}</div></div>`}
+
+/* ---------- temporada y zonas ---------- */
+const BLK_OLD=[["2026-11-30","2026-12-20","Bloque 1","run"],["2026-12-21","2026-12-27","Descarga","str"],["2026-12-28","2027-01-03","Tests","food"],["2027-01-04","2027-01-17","Bloque 2","run"],["2027-01-18","2027-01-24","Descarga","str"],["2027-01-25","2027-02-15","Específico","run"],["2027-02-16","2027-03-01","Transición","str"],["2027-03-02","2027-04-25","Bloque bici","bike"],["2027-04-26","2027-05-09","Olímpico y Traka","bike"],["2027-05-10","2027-07-11","Trail y base 70.3","swim"],["2027-07-12","2027-07-25","Recuperación","str"],["2027-07-26","2027-09-05","Específico 70.3","swim"],["2027-09-06","2027-09-19","Taper","run"]];
+const RACES_OLD=[["15 feb 2027","Media Maratón de Alicante","21,1 km · 146 m D+ · carrera A del invierno","A"],["Finales abr 2027","Triatlón Olímpico","A partir de aquí manda la bici","B"],["2 may 2027","The Traka 100","Gravel 100 km","B"],["Julio 2027","UTMB Val d'Aran / Baqueira","Trail 32 km","B"],["19 sep 2027","Medio Ironman 70.3","1,9 km · 90 km · 21,1 km · objetivo principal","A"]];
+const MONTHS=[
+{m:"2026-12",n:"Diciembre 2026",pri:["run","Prioridad carrera"],ph:[["30 nov - 20 dic","Bloque 1: base y construcción","run"],["21 - 27 dic","Descarga de Navidad","str"],["28 dic - 3 ene","Semana de tests","food"]],races:[],f:["Calidad de carrera variada cada semana","Tirada larga de 16 a 18 km con algo de desnivel","Bici: cadencia a 85-90 rpm, VO2máx y fondo de 2:30","Tests: FTP, 30' de carrera y CSS para zonas nuevas"]},
+{m:"2027-01",n:"Enero 2027",pri:["run","Prioridad carrera"],ph:[["4 - 17 ene","Bloque 2: desarrollo","run"],["18 - 24 ene","Descarga","str"],["25 ene - 8 feb","Específico de media","run"]],races:[],f:["Bloques a ritmo de media (4:40-4:45)","Tirada hasta 19-20 km con desnivel como Alicante","El 25 de enero: ritmo objetivo, estrategia y avituallamiento","Probar en entreno los geles de carrera"]},
+{m:"2027-02",n:"Febrero 2027",pri:["run","Carrera A"],ph:[["1 - 8 feb","Final del específico","run"],["9 - 15 feb","Taper","run"],["16 feb - 1 mar","Recuperación y transición","str"]],races:[["15 feb","Media Maratón de Alicante","A"]],f:["Llegar fresca: menos volumen de bici y fuerza la semana de carrera","Tras Alicante, una semana muy suave","Vuelta progresiva con la bici como protagonista"]},
+{m:"2027-03",n:"Marzo 2027",pri:["bike","Prioridad bici"],ph:[["2 - 31 mar","Bloque bici","bike"],["mediados de mar","Tests: FTP y CSS","food"]],races:[],f:["Calidad de bici: sweet spot, umbral y VO2máx","Salidas largas de 2:30 a 3 h el fin de semana","Bricks cortos para acostumbrar las piernas","Carrera en mantenimiento: 3 sesiones más suaves"]},
+{m:"2027-04",n:"Abril 2027",pri:["bike","Prioridad bici"],ph:[["1 - 25 abr","Bloque bici y gravel","bike"],["finales de abr","Triatlón Olímpico","run"]],races:[["Finales abr","Triatlón Olímpico","B"]],f:["Ritmos de olímpico y transiciones","Salidas largas en gravel pensando en la Traka","Natación con series a CSS y algo más rápidas"]},
+{m:"2027-05",n:"Mayo 2027",pri:["bike","Gravel y paso a trail"],ph:[["2 may","The Traka 100","bike"],["3 - 9 may","Recuperación","str"],["10 - 31 may","Trail y base 70.3","swim"]],races:[["2 may","The Traka 100","B"]],f:["Traka: comer 40-60 g de carbohidrato por hora toda la carrera","Después, entrar en montaña: desnivel positivo y negativo","Fuerza excéntrica para las bajadas"]},
+{m:"2027-06",n:"Junio 2027",pri:["swim","Trail y base 70.3"],ph:[["1 - 30 jun","Trail y base 70.3","swim"]],races:[],f:["Tiradas en montaña con desnivel","Primeras sesiones en aguas abiertas","Salidas de bici de 3 a 3:30 h"]},
+{m:"2027-07",n:"Julio 2027",pri:["run","Trail"],ph:[["1 - 11 jul","Puesta a punto del trail","swim"],["julio","UTMB Val d'Aran / Baqueira 32 km","run"],["12 - 25 jul","Recuperación","str"],["26 - 31 jul","Arranca el específico 70.3","swim"]],races:[["Julio","Val d'Aran / Baqueira 32 km","B"]],f:["Trail como carrera B: competir bien sin sacrificar el 70.3","Recuperar bien tras la carrera","Empezar con ritmos de 70.3 en bici"]},
+{m:"2027-08",n:"Agosto 2027",pri:["swim","Específico 70.3"],ph:[["1 - 31 ago","Específico 70.3","swim"]],races:[],f:["Bricks a ritmo de 70.3","Salidas de 3 a 3:30 h con nutrición de carrera","Aguas abiertas semanales","Tirada de 18-20 km"]},
+{m:"2027-09",n:"Septiembre 2027",pri:["run","Objetivo principal"],ph:[["1 - 5 sep","Último bloque","swim"],["6 - 19 sep","Taper","run"]],races:[["19 sep","Medio Ironman 70.3","A"]],f:["Menos volumen, se mantiene algo de intensidad","Plan de carrera y de comida cerrado","1,9 km + 90 km + 21,1 km"]}];
+function seasonView(){const cur=TODAY.slice(0,7);
+ $("seasonv").innerHTML=`<p>Hasta Alicante manda la calidad de carrera, con 3 sesiones de bici. Después, la bici. Descarga cada 3-4 semanas y tests cada 6-8 semanas.</p>
+ <div class="months">${MONTHS.map(M=>`<article class="month card${M.m===cur||(cur<"2026-12"&&M.m==="2026-12")?" now":""}"><div class="mh"><h3>${esc(M.n)}</h3><span class="tag" style="background:var(--${M.pri[0]}bg);color:var(--${M.pri[0]})">${esc(M.pri[1])}</span></div>
+ ${M.races.map(r=>`<div class="mrace ${r[2]}"><span>${esc(r[0])}</span><b>${esc(r[1])}</b><span class="ld ${r[2]==="A"?"Duro":"Moderado"}">Carrera ${r[2]}</span></div>`).join("")}
+ <ul class="phs">${M.ph.map(x=>`<li style="--c:var(--${x[2]});--b:var(--${x[2]}bg)"><span>${esc(x[0])}</span>${esc(x[1])}</li>`).join("")}</ul>
+ <div class="mf"><b>En qué nos centramos</b><ul>${M.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>`).join("")}</div>
+ <div class="focus"><h3>Analítica</h3><p style="margin:6px 0 0">Todavía no me ha llegado. Súbela al proyecto o pega los valores en el chat del coach.</p></div>`}
+const ZR=[["Z1 recuperación","más de 6:15","menos de 146","Calentar y soltar"],["Z2 aeróbico","5:35-6:10","146-158","Rodajes y base de la tirada"],["Z3 tempo","4:50-5:15","159-167","Progresivos largos"],["Ritmo media","4:40-4:45","168-175","Específico de Alicante"],["Z4 umbral","4:28-4:32","168-178","Series largas, tempo duro"],["Z5 VO2máx","3:55-4:08","179 o más","Series cortas y cuestas"]];
+const ZB=[["Z1","menos de 90"],["Z2","90-122"],["Z3","123-146"],["Sweet spot","143-152"],["Z4 umbral","147-170"],["Z5 VO2","171-194"],["Z6","195-243"]];
+const ZS=[["Suave","2:15 o más"],["Aeróbico","2:05-2:10"],["CSS","1:58-2:02"],["Rápido","1:50-1:55"]];
+function zonesView(){$("zonesv").innerHTML=`<div class="grid2"><div class="card"><h3 style="color:var(--run)">Carrera</h3><table class="stack"><thead><tr><th>Zona</th><th>Ritmo /km</th><th>FC ppm</th><th>Uso</th></tr></thead><tbody>${ZR.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="note">FC máx 193.</p></div>
+ <div class="card"><h3 style="color:var(--bike)">Bici · FTP 162 W</h3><table><tbody>${ZB.map(r=>`<tr><td>${r[0]}</td><td style="text-align:right;white-space:nowrap">${r[1]} W</td></tr>`).join("")}</tbody></table><h3 style="color:var(--swim);margin-top:18px">Natación · CSS 2:00/100 m</h3><table><tbody>${ZS.map(r=>`<tr><td>${r[0]}</td><td style="text-align:right">${r[1]}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="focus" style="background:var(--mintbg)"><h3 style="color:var(--mint)">Tenla como app en el móvil</h3><ul><li><b>iPhone (Safari):</b> Compartir y luego «Añadir a pantalla de inicio».</li><li><b>Android (Chrome):</b> los tres puntos y luego «Añadir a pantalla de inicio».</li><li>Se abre con tu sesión de Claude: así funcionan el chat y el guardado.</li></ul></div>`}
+
+function renderAll(){header();strip();dayView();weekView();foodView()}
+const VIEWS=["hoy","semana","comida","coach","mas"];
+function route(){const h=(location.hash||"#hoy").slice(1),v=VIEWS.includes(h)?h:"hoy";
+ document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("on",s.id==="s-"+v));$("ttl").textContent={hoy:"Hoy",semana:"Semana",comida:"Comida",coach:"Tu coach",mas:"Temporada"}[v];document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v));
+ if(v==="coach")setTimeout(()=>{$("msgs").scrollTop=1e9},0)}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+
+/* ---------- hoja inferior ---------- */
+let sheetCtx=null;
+function openSheet(html,ctx){sheetCtx=ctx||null;$("sheet").innerHTML=`<button class="close" data-act="close" aria-label="Cerrar">×</button>`+html;$("sheetbg").hidden=false;}
+function closeSheet(){$("sheetbg").hidden=true;$("sheet").innerHTML="";sheetCtx=null}
+$("sheetbg").addEventListener("click",e=>{if(e.target.id==="sheetbg")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheetbg").hidden)closeSheet()});
+const segH=(name,opts,val)=>`<div class="seg" data-seg="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" class="${String(v)===String(val)?"on":""}">${esc(l)}</button>`).join("")}</div>`;
+const segVal=name=>{const b=$("sheet").querySelector(`[data-seg="${name}"] button.on`);return b?b.dataset.v:""};
+const SPORTS=Object.entries(SP).map(([k,v])=>[k,v.n]);
+
+function logSheet(j){const d=curDay(),s=d.sessions[j],l=logOf(s)||{st:"hecho",dur:s.dur};
+ openSheet(`<h2 id="shT">${esc(s.title)}</h2><p class="note">Planificado: ${esc(s.dur)} min · ${esc(s.int)}</p>
+ <div class="f"><span>¿Cómo ha ido?</span>${segH("st",[["hecho","Hecho como el plan"],["cambios","Con cambios"],["no","No lo he hecho"]],l.st)}</div>
+ <div class="two"><label class="f"><span>Duración real (min)</span><input id="lgDur" type="number" inputmode="numeric" min="0" value="${esc(l.dur??s.dur)}"></label><label class="f"><span>Distancia en km (opcional)</span><input id="lgDist" type="text" inputmode="decimal" placeholder="${s.sport==="natacion"?"ej. 2,4":"ej. 10,5"}" value="${esc(l.dist!=null?String(l.dist).replace(".",","):"")}"></label></div>
+ <div class="f"><span>Esfuerzo percibido (1 muy fácil · 10 máximo)</span>${segH("rpe",[1,2,3,4,5,6,7,8,9,10].map(n=>[n,n]),l.rpe??"")}</div>
+ <label class="f"><span>Notas: sensaciones, ritmos, molestias</span><textarea id="lgNotes" placeholder="Ej.: series a 4:30, 4:29, 4:31. Psoas bien.">${esc(l.notes??"")}</textarea></label>
+ <div class="two"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn pri" data-act="savelog">Guardar</button></div>${s.log||s.done?`<button class="btn ghost" style="width:100%;margin-top:10px" data-act="clearlog">Borrar registro</button>`:""}`,{j})}
+function editSheet(j){const d=curDay(),s=j==null?{t:"18:00",sport:"natacion",title:"",dur:60,int:"",steps:[]}:d.sessions[j],isNew=j==null;
+ openSheet(`<h2 id="shT">${isNew?"Añadir entreno":"Editar sesión"}</h2>${isNew?`<p class="note">Para un entreno del club o algo extra. Puedes registrarlo ya como hecho.</p>`:""}
+ <div class="f"><span>Deporte</span>${segH("sp",SPORTS,s.sport)}</div>
+ ${isNew?`<div class="f"><span>Día</span>${segH("day",weeks[wk].days.map((x,i)=>[x.date,DOW[i].slice(0,3)+" "+pd(x.date).getDate()]),d.date)}</div>`:""}
+ <label class="f"><span>Título</span><input id="edTitle" value="${esc(s.title)}" placeholder="${isNew?"Ej.: Natación del club":""}"></label>
+ <div class="two"><label class="f"><span>Hora</span><input id="edT" type="time" value="${esc(s.t)}"></label><label class="f"><span>Duración (min)</span><input id="edDur" type="number" inputmode="numeric" min="0" value="${esc(s.dur)}"></label></div>
+ <label class="f"><span>Distancia en km (opcional)</span><input id="edKm" type="text" inputmode="decimal" value="${esc(s.km!=null?String(s.km).replace(".",","):"")}"></label>
+ <label class="f"><span>Intensidad</span><input id="edInt" value="${esc(s.int)}" placeholder="Ej.: 10×100 a CSS"></label>
+ <label class="f"><span>${isNew?"Qué habéis hecho (una línea por bloque)":"Pasos (uno por línea)"}</span><textarea id="edSteps">${esc((s.steps||[]).join("\n"))}</textarea></label>
+ ${isNew?`<div class="f"><span>Opciones</span>${segH("club",[["1","Es del club"],["0","Es extra"]],"1")}</div><div class="f"><span>¿Ya lo has hecho?</span>${segH("done",[["1","Sí, ya hecho"],["0","Lo haré"]],"1")}</div><div class="f"><span>Esfuerzo (si ya lo hiciste)</span>${segH("rpe",[1,2,3,4,5,6,7,8,9,10].map(n=>[n,n]),"")}</div>`:""}
+ <div class="two"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn pri" data-act="${isNew?"saveadd":"saveedit"}">Guardar</button></div>
+ ${isNew?"":`<button class="btn ghost" style="width:100%;margin-top:10px" data-act="delsess">Eliminar esta sesión</button>`}`,{j})}
+const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z ]/g," ").split(/\s+/).filter(w=>w.length>3).slice(0,3).join(" ");
+function swapSheet(j,sweet){const d=curDay(),m=d.meals[j],c=sweet?"dulce":catOf(m,d),L=LIB[c],cur=sweet?m.sweet:m.txt,orig=sweet?null:(m.orig||m.txt);
+ const list=[];const seen=new Set();const add=x=>{const k=norm(x);if(!seen.has(k)){seen.add(k);list.push(x)}};
+ if(orig)add(orig);L.o.forEach(add);if(sweet&&cur)add(cur);
+ openSheet(`<h2 id="shT" style="padding-right:50px">${esc(sweet?"Elige tu dulce":m.k)}</h2><p class="note">${esc(L.why)}</p>${list.map((x,i)=>`<button class="opt${norm(x)===norm(cur)?" on":""}" data-act="pick" data-x="${i}">${esc(x)}${orig&&i===0?` <span class="tag" style="background:var(--mintbg);color:var(--mint)">Plan original</span>`:""}${norm(x)===norm(cur)?` <span class="tag" style="background:var(--accbg);color:var(--acc)">Elegido</span>`:""}</button>`).join("")}<button class="btn ghost" style="width:100%;margin-top:6px" data-act="close">Dejarlo como está</button>`,{j,sweet,list})}
+
+/* ---------- eventos ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest(".dbtn[data-d]");if(b){sel=b.dataset.d;strip();dayView();foodView();return}
+ const sg=e.target.closest(".seg button");if(sg){sg.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===sg));return}
+ const rc=e.target.closest("[data-rec]");if(rc){recCat=rc.dataset.rec;foodView();return}
+ const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act,j=a.dataset.i!=null?+a.dataset.i:null,d=curDay();
+ if(act==="close")return closeSheet();
+ if(act==="eat"){const m=d.meals[j];m.ok=!m.ok;if(!m.ok)delete m.ok;saveWeek(wk);dayView();if(m.ok&&d.meals.every(x=>x.ok))toast("Todas las comidas de hoy hechas");return}
+ if(act==="log")return logSheet(j);if(act==="edit")return editSheet(j);if(act==="add")return editSheet(null);
+ if(act==="swap")return swapSheet(j,false);if(act==="swapsweet")return swapSheet(j,true);
+ if(act==="askcoach"){const s=d.sessions[j];location.hash="#coach";$("q").value=`Quiero cambiar la sesión «${s.title}» del ${DOW[weeks[wk].days.indexOf(d)].toLowerCase()} ${pd(d.date).getDate()}: `;$("q").focus();return}
+ if(act==="adjust"){location.hash="#coach";ask(`Revisa lo que llevo registrado esta semana (hechos, cambios, no hechos y entrenos del club) y reajusta los días que quedan desde hoy (${TODAY}) respetando las reglas de carga. Aplica los cambios con las herramientas y dime en pocas líneas qué has cambiado y por qué.`);return}
+ if(act==="newweek"){location.hash="#coach";ask(`Prepárame la semana que empieza el ${wk} con entrenos y menú completo de 5 tomas, siguiendo la periodización. Créala con la herramienta crear_semana.`);return}
+ if(act==="clubweek"){const t=$("clubtxt").value.trim();if(!t)return toast("Pega primero los entrenos del club");location.hash="#coach";ask(`Estos son los entrenos del club de la semana del ${wk}:\n${t}\n\nEncájalos en mi plan: sustituye las sesiones equivalentes, márcalos como del club (club: true) y ajusta el resto para no romper las reglas (nada intenso en días seguidos, nada fuerte la víspera de la calidad o la tirada, techo ~14 h). Ajusta también la comida de los días que cambien.`);return}
+ if(act==="savelog"){const s=d.sessions[sheetCtx.j];s.log={st:segVal("st")||"hecho",dur:+$("lgDur").value||0,dist:parseFloat(String($("lgDist").value).replace(",","."))||undefined,rpe:segVal("rpe")?+segVal("rpe"):undefined,notes:$("lgNotes").value.trim()||undefined};delete s.done;s.log=clone(s.log);saveWeek(wk);closeSheet();renderAll();toast(s.log.st==="no"?"Anotado. Si quieres, reajusto la semana.":"Sesión registrada");return}
+ if(act==="clearlog"){const s=d.sessions[sheetCtx.j];delete s.log;delete s.done;saveWeek(wk);closeSheet();renderAll();return}
+ if(act==="saveedit"||act==="saveadd"){const title=$("edTitle").value.trim();if(!title)return toast("Ponle un título");
+  const base={t:$("edT").value||"12:00",sport:segVal("sp")||"otro",title,dur:+$("edDur").value||0,km:parseFloat(String($("edKm").value).replace(",","."))||undefined,int:$("edInt").value.trim(),steps:$("edSteps").value.split("\n").map(x=>x.trim()).filter(Boolean)};
+  if(act==="saveedit"){Object.assign(d.sessions[sheetCtx.j],base)}else{const tgt=weeks[wk].days.find(x=>x.date===segVal("day"))||d;if(segVal("club")==="1"){base.club=true;base.int=base.int||"Club"}if(segVal("done")==="1")base.log={st:"hecho",dur:base.dur,dist:base.km,rpe:segVal("rpe")?+segVal("rpe"):undefined};tgt.sessions.push(clone(base));tgt.sessions.sort((x,y)=>String(x.t).localeCompare(String(y.t)));sel=tgt.date}
+  d.sessions.sort((x,y)=>String(x.t).localeCompare(String(y.t)));saveWeek(wk);closeSheet();renderAll();
+  if(act==="saveadd")openSheet(`<h2 id="shT">Entreno añadido</h2><p>¿Quieres que reajuste el resto de la semana para que la carga cuadre?</p><div class="two"><button class="btn ghost" data-act="close">Ahora no</button><button class="btn pri" data-act="adjustnow">Sí, reajusta</button></div>`);else toast("Sesión actualizada");return}
+ if(act==="adjustnow"){closeSheet();location.hash="#coach";ask(`He añadido un entreno (${TODAY}). Revisa la semana con lo registrado y reajusta lo que queda respetando las reglas de carga. Aplica los cambios con las herramientas y explícamelo en pocas líneas.`);return}
+ if(act==="delsess"){d.sessions.splice(sheetCtx.j,1);saveWeek(wk);closeSheet();renderAll();toast("Sesión eliminada");return}
+ if(act==="pick"){const m=d.meals[sheetCtx.j],x=sheetCtx.list[+a.dataset.x];if(sheetCtx.sweet)m.sweet=x;else{if(!m.orig)m.orig=m.txt;m.txt=x}saveWeek(wk);closeSheet();dayView();toast("Plato cambiado");return}
+});
+$("pw").onclick=()=>{wk=addD(wk,-7);sel=wk;renderAll()};$("nw").onclick=()=>{wk=addD(wk,7);sel=wk;renderAll()};
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.shop){if(t.checked)state.shop[t.dataset.shop]=true;else delete state.shop[t.dataset.shop];saveState();t.parentElement.classList.toggle("got",t.checked)}});
+
+/* ---------- coach ---------- */
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").split(/\n{2,}/).map(p=>/^\s*[-•*] /m.test(p)?"<ul>"+p.split("\n").map(l=>l.replace(/^\s*[-•*] /,"")).filter(Boolean).map(l=>"<li>"+l+"</li>").join("")+"</ul>":"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
+function drawChat(){$("msgs").innerHTML=(chat.length?"":`<div class="m a"><p>Hola, Niza. Soy tu entrenadora y nutricionista. Pregúntame dudas o dime qué necesitas cambiar, por ejemplo: «el jueves solo tengo 45 minutos» o «el club ha hecho series el martes».</p></div>`)+chat.map(m=>`<div class="m ${m.r==="user"?"u":m.r==="sys"?"sys":"a"}">${m.r==="user"?esc(m.c).replace(/\n/g,"<br>"):m.r==="link"?LINKMSG:md(m.c)}</div>`).join("");$("msgs").scrollTop=1e9}
+const LINKMSG=`<p>El chat necesita conexión con Claude y en esta versión no la encuentro. Ábrelo en tu versión de Claude: allí funciona y los cambios se guardan.</p><p><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="https://claude.ai/artifact/Ewu2FkUUTkUdFS8CB1zoRN" target="_blank" rel="noopener">Abrir mi coach en Claude</a></p>`;
+const CHIPS=["¿Qué como antes de entrenar hoy?","Hoy tengo solo 45 minutos","Me molesta el psoas izquierdo","¿Cómo voy esta semana?","Prepárame la semana que viene"];
+$("chips").innerHTML=CHIPS.map(c=>`<button type="button">${esc(c)}</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
+const PROFILE="";
+function findDay(date){const k=mondayOf(date),w=weeks[k],d=w&&w.days.find(x=>x.date===date);if(!d)throw new Error("No hay plan para "+date);return {k,d}}
+const sortS=d=>d.sessions.sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+const after=k=>{saveWeek(k);renderAll();return {ok:true}};
+const TOOLS=[
+{name:"ver_semana",description:"Devuelve el plan completo (entrenos con registros y comidas) de la semana que contiene la fecha.",inputSchema:{type:"object",properties:{fecha:{type:"string"}},required:["fecha"]},execute:({fecha})=>weeks[mondayOf(fecha)]||{vacia:true,lunes:mondayOf(fecha)}},
+{name:"cambiar_sesion",description:"Modifica campos de una sesión de un día (índice desde 0): t, sport, title, dur, int, why, steps.",inputSchema:{type:"object",properties:{fecha:{type:"string"},indice:{type:"integer"},cambios:{type:"object"}},required:["fecha","indice","cambios"]},execute:({fecha,indice,cambios})=>{const {k,d}=findDay(fecha);if(!d.sessions[indice])throw new Error("Índice no válido");Object.assign(d.sessions[indice],cambios||{});sortS(d);return after(k)}},
+{name:"anadir_sesion",description:"Añade una sesión a un día. sesion = {t,sport,title,dur,int,why,steps,club?}.",inputSchema:{type:"object",properties:{fecha:{type:"string"},sesion:{type:"object"}},required:["fecha","sesion"]},execute:({fecha,sesion})=>{const {k,d}=findDay(fecha);d.sessions.push(Object.assign({t:"12:00",sport:"otro",title:"Sesión",dur:0,int:"",steps:[]},sesion));sortS(d);return after(k)}},
+{name:"quitar_sesion",description:"Elimina la sesión con ese índice de un día.",inputSchema:{type:"object",properties:{fecha:{type:"string"},indice:{type:"integer"}},required:["fecha","indice"]},execute:({fecha,indice})=>{const {k,d}=findDay(fecha);if(!d.sessions[indice])throw new Error("Índice no válido");d.sessions.splice(indice,1);return after(k)}},
+{name:"mover_sesion",description:"Mueve una sesión de un día a otro, opcionalmente a otra hora.",inputSchema:{type:"object",properties:{desde:{type:"string"},indice:{type:"integer"},hasta:{type:"string"},hora:{type:"string"}},required:["desde","indice","hasta"]},execute:({desde,indice,hasta,hora})=>{const a=findDay(desde),b=findDay(hasta),s=a.d.sessions[indice];if(!s)throw new Error("Índice no válido");a.d.sessions.splice(indice,1);if(hora)s.t=hora;b.d.sessions.push(s);sortS(b.d);saveWeek(a.k);return after(b.k)}},
+{name:"cambiar_dia",description:"Cambia datos del día: load (Descanso|Suave|Moderado|Duro|Largo), plate, ch, prot, y opcionalmente meals = lista completa [{t,k,txt,sweet?}].",inputSchema:{type:"object",properties:{fecha:{type:"string"},cambios:{type:"object"}},required:["fecha","cambios"]},execute:({fecha,cambios})=>{const {k,d}=findDay(fecha);const c=Object.assign({},cambios);delete c.sessions;delete c.date;Object.assign(d,c);return after(k)}},
+{name:"crear_semana",description:"Crea o reemplaza una semana completa. lunes = AAAA-MM-DD. semana = {phase,goal,days:[7 × {date,load,plate,ch,prot,sessions:[{t,sport,title,dur,int,why,steps}],meals:[{t,k,txt,sweet?}]}],focus:[...],shopping:{grupo:[...]}}.",inputSchema:{type:"object",properties:{lunes:{type:"string"},semana:{type:"object"}},required:["lunes","semana"]},execute:({lunes,semana})=>{if(!semana||!Array.isArray(semana.days)||semana.days.length!==7)throw new Error("La semana necesita 7 días");semana.days.forEach((d,i)=>{d.date=addD(lunes,i);d.sessions=d.sessions||[];d.meals=d.meals||[]});weeks[lunes]=semana;wk=lunes;sel=lunes;return after(lunes)}}];
+let backend=null,sampleP=null;
+async function viaNetlify(ctx,hist){const msgs=hist.map(m=>({role:m.role,content:m.content}));
+ const tools=TOOLS.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema}));const done=[];
+ const NAMES={cambiar_sesion:"sesión cambiada",anadir_sesion:"sesión añadida",quitar_sesion:"sesión eliminada",mover_sesion:"sesión movida",cambiar_dia:"día ajustado",crear_semana:"semana creada"};
+ const tail=()=>done.length?"\n\nCambios aplicados en tu plan: "+done.join(", ")+".":"";
+ for(let i=0;i<8;i++){let r;try{r=await fetch("/api/coach",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({context:ctx,messages:msgs,tools})})}catch(x){const e=new Error("se cortó la conexión. Si cambiaste de app mientras pensaba, déjala abierta hasta que responda");e.code="http";throw e}
+  const isJ=(r.headers.get("content-type")||"").includes("json");let j=null;if(isJ){try{j=await r.json()}catch(x){}}
+  if(r.status===504||r.status===502){const e=new Error("he tardado demasiado en pensar. Pídemelo más corto o por partes (por ejemplo, un día cada vez)");e.code="http";throw e}
+  if(!j||[404,405,501].includes(r.status)||j.code==="no_gateway"){const e=new Error("sin servidor");e.code="no_backend";throw e}
+  if(j.error||!r.ok){const e=new Error(j.error||("http "+r.status));e.code="http";throw e}
+  const txt=(j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
+  if(j.stop_reason==="max_tokens")return (txt?txt+"\n\n":"")+"(La respuesta se ha cortado por larga y no he podido aplicar ese cambio. Pídemelo de nuevo por partes, por ejemplo un día cada vez.)"+tail();
+  msgs.push({role:"assistant",content:j.content});
+  if(j.stop_reason!=="tool_use")return (txt||"Hecho.")+tail();
+  const res=[];for(const b of j.content.filter(b=>b.type==="tool_use")){const t=TOOLS.find(x=>x.name===b.name);let out;try{out=t?await t.execute(b.input||{}):{error:"herramienta desconocida"};if(NAMES[b.name])done.push(NAMES[b.name]+(b.input&&(b.input.fecha||b.input.hasta||b.input.lunes)?" ("+(b.input.fecha||b.input.hasta||b.input.lunes)+")":""))}catch(err){out={error:String(err.message||err)}}res.push({type:"tool_result",tool_use_id:b.id,content:JSON.stringify(out)})}
+  msgs.push({role:"user",content:res})}
+ return "He hecho los cambios. Revisa el plan."+tail()}
+async function ask(text){text=String(text||"").trim();if(!text)return;if(busy)return toast("Espera a que termine de responder");
+ busy=true;$("send").disabled=true;chat.push({r:"user",c:text},{r:"assistant",c:"Pensando…"});drawChat();
+ const w=weeks[wk]||weeks[mondayOf(TODAY)];
+ const hist=chat.slice(0,-1).filter(m=>(m.r==="user"||m.r==="assistant")&&m.c!=="Pensando…").slice(-14).map(m=>({role:m.r==="user"?"user":"assistant",content:m.c}));
+ while(hist.length&&hist[0].role!=="user")hist.shift();
+ const ctx=`HOY: ${TODAY} (${DOW[(pd(TODAY).getDay()+6)%7]}). Semana que está viendo: ${wk}. Día seleccionado: ${sel}.\nPLAN DE ESA SEMANA (JSON):\n${JSON.stringify(w||{vacia:true})}`;
+ try{let out;
+  if(!sample&&sampleP){chat[chat.length-1].c="Conectando…";drawChat();await sampleP}
+  if(sample){const input=[{role:"user",content:PROFILE+"\n\n"+ctx+"\n\nConfirma que lo tienes."},{role:"assistant",content:"Lo tengo. Dime."}].concat(hist);
+   const r=await sample(input,{tools:TOOLS,modelTier:"complex",cache:false,onText:({text})=>{chat[chat.length-1].c=text||"Pensando…";drawChat()}});out=r&&r.text}
+  else{chat[chat.length-1].c="Pensando… (puede tardar unos segundos)";drawChat();out=await viaNetlify(ctx,hist);backend="netlify"}
+  chat[chat.length-1]={r:"assistant",c:out||"Hecho."}}
+ catch(e){const c=e&&e.code;chat[chat.length-1]=c==="no_backend"?{r:"link",c:""}:{r:"sys",c:c==="rate_limited"?"Demasiadas preguntas seguidas. Espera un minuto.":c==="not_granted"?"Necesito tu permiso para responder: vuelve a intentarlo y acepta.":"No he podido responder ahora ("+(e&&e.message||"error")+"). Inténtalo de nuevo en un momento."}}
+ busy=false;$("send").disabled=false;chat=chat.slice(-60);drawChat();save("app/chat",{msgs:chat});try{localStorage.setItem("plan703chat",JSON.stringify(chat))}catch(e){}}
+$("form").addEventListener("submit",e=>{e.preventDefault();const t=$("q").value;$("q").value="";ask(t)});
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit()}});
+
+try{const c=JSON.parse(localStorage.getItem("plan703chat")||"null");if(Array.isArray(c))chat=c}catch(e){}
+route();renderAll();seasonView();zonesView();drawChat();
+(async()=>{const c=window.claude;if(!c||typeof c.use!=="function")return;
+ sampleP=c.use("sample").then(s=>{sample=s;return s}).catch(()=>null);
+ try{db=await c.use("db")}catch(e){db=null}if(!db)return;
+ const t=setTimeout(()=>toast("Sin conexión con tus datos guardados: uso la copia de este móvil."),10000);
+ db.collection("weeks").onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);let ch=false;s.docs.forEach(d=>{const v=d.data();if(v&&v.week&&Array.isArray(v.week.days)){weeks[d.id]=clone(v.week);ch=true}});if(ch){if(!weeks[wk]&&weeks[mondayOf(TODAY)])wk=mondayOf(TODAY);if(!$("sheetbg").hidden)return;renderAll()}},()=>clearTimeout(t));
+ try{const st=await db.doc("app/state").get();if(st.exists){const v=st.data();if(v&&v.shop)state={shop:Object.assign({},v.shop)}}const ch=await db.doc("app/chat").get();if(ch.exists){const v=ch.data();if(v&&Array.isArray(v.msgs))chat=clone(v.msgs)}weekView();drawChat()}catch(e){}
+})();
+}
+
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+
+</script></body></html>
